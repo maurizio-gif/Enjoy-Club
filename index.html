@@ -352,125 +352,66 @@
     .metric-val { font-size: 22px; }
   }
 
-  /* ── ENTRANCE ANIMATIONS ── */
+  
+  /* ── SCROLL ANIMATIONS ── */
   @keyframes fadeSlideUp {
-    from { opacity: 0; transform: translateY(28px); }
-    to   { opacity: 1; transform: translateY(0); }
+    from { opacity:0; transform:translateY(26px); }
+    to   { opacity:1; transform:translateY(0); }
   }
-  @keyframes fadeIn {
-    from { opacity: 0; } to { opacity: 1; }
+  @keyframes scanSweep {
+    0%   { background-position:0 -40%; opacity:1; }
+    100% { background-position:0 140%; opacity:0; }
+  }
+  @keyframes heroReveal {
+    from { opacity:0; transform:translateY(38px) skewY(2deg); }
+    to   { opacity:1; transform:translateY(0) skewY(0); }
   }
   @keyframes glowPulse {
-    0%,100% { text-shadow: 0 0 8px rgba(245,216,0,.4); }
-    50%      { text-shadow: 0 0 22px rgba(245,216,0,.9), 0 0 40px rgba(245,216,0,.4); }
+    0%,100% { text-shadow:0 0 8px rgba(245,216,0,.3); }
+    50%      { text-shadow:0 0 24px rgba(245,216,0,1), 0 0 48px rgba(245,216,0,.4); }
   }
-  @keyframes scanLine {
-    0%   { background-position: 0 -100%; }
-    100% { background-position: 0 200%; }
-  }
-  @keyframes borderGlow {
-    0%,100% { border-color: var(--border); }
-    50%      { border-color: rgba(245,216,0,.6); box-shadow: 0 0 18px rgba(245,216,0,.15); }
-  }
-  @keyframes countUp {
-    from { opacity: 0; transform: translateY(10px) scale(.9); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  @keyframes barReveal {
-    from { clip-path: inset(0 100% 0 0); opacity: 0; }
-    to   { clip-path: inset(0 0% 0 0);   opacity: 1; }
+  @keyframes borderFlash {
+    0%,100% { border-color:var(--border); box-shadow:none; }
+    40%      { border-color:rgba(245,216,0,.7); box-shadow:0 0 16px rgba(245,216,0,.18); }
   }
 
-  .anim-ready { opacity: 0; }
+  /* Default hidden state */
+  .anim-ready {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  /* Triggered state */
   .anim-in {
     animation: fadeSlideUp .55s cubic-bezier(.22,.68,0,1.2) forwards;
   }
-  .anim-in-fast {
-    animation: fadeSlideUp .35s cubic-bezier(.22,.68,0,1.2) forwards;
-  }
-
-  /* Metric card glow on entry */
+  /* Metric card gets border flash too */
   .metric-card.anim-in {
     animation: fadeSlideUp .5s cubic-bezier(.22,.68,0,1.2) forwards,
-               borderGlow 1.8s ease-in-out .5s 1;
+               borderFlash 1.4s ease .5s 1;
   }
-  .metric-val { animation: countUp .4s ease forwards; }
+  .metric-val.yellow { animation: glowPulse 2s ease 1.2s 2; }
 
-  /* Chart box reveal */
-  .chart-box.anim-ready { opacity: 0; transform: translateY(20px); }
-  .chart-box.anim-in {
-    animation: fadeSlideUp .6s cubic-bezier(.22,.68,0,1.2) forwards;
-  }
-
-  /* Scanline overlay on chart boxes during load */
-  .chart-box::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, transparent 40%, rgba(245,216,0,.04) 50%, transparent 60%);
-    background-size: 100% 300%;
-    pointer-events: none;
-    border-radius: 6px;
-    animation: scanLine 1.2s ease-out 1;
-    opacity: 0;
-  }
-  .chart-box { position: relative; overflow: hidden; }
-  .chart-box.anim-in::after { opacity: 1; }
-
-  /* Section header slide */
-  .section-header.anim-ready { opacity: 0; transform: translateX(-16px); }
-  .section-header.anim-in {
-    animation: fadeSlideUp .45s cubic-bezier(.22,.68,0,1.2) forwards;
-  }
-
-  /* Alert boxes stagger */
-  .alert-box.anim-ready { opacity: 0; transform: translateX(-8px); }
-  .alert-box.anim-in {
-    animation: fadeSlideUp .45s cubic-bezier(.22,.68,0,1.2) forwards;
-  }
-
-  /* Month cards */
-  .month-card.anim-ready { opacity: 0; transform: scale(.96) translateY(12px); }
-  .month-card.anim-in {
-    animation: fadeSlideUp .5s cubic-bezier(.22,.68,0,1.2) forwards;
-  }
-
-  /* Note cards */
-  .note-card.anim-ready { opacity: 0; transform: translateY(16px); }
-  .note-card.anim-in {
-    animation: fadeSlideUp .5s cubic-bezier(.22,.68,0,1.2) forwards;
-  }
-
-  /* Hero title letters */
-  .hero h1 { overflow: hidden; }
-  @keyframes heroReveal {
-    from { opacity: 0; transform: translateY(40px) skewY(2deg); }
-    to   { opacity: 1; transform: translateY(0) skewY(0); }
-  }
-  .hero h1 { animation: heroReveal .7s cubic-bezier(.22,.68,0,1.2) .1s both; }
-  .hero .hero-label { animation: fadeIn .5s ease .05s both; }
-  .hero .hero-sub  { animation: fadeSlideUp .6s cubic-bezier(.22,.68,0,1.2) .35s both; }
-
-  /* Metric val glow for yellow ones */
-  .metric-val.yellow { animation: countUp .5s ease forwards, glowPulse 2s ease 1s 2; }
-
-  /* Nav logo */
-  .nav-logo { animation: fadeIn .4s ease both; }
+  /* Hero entrance */
+  .hero h1       { animation: heroReveal .7s cubic-bezier(.22,.68,0,1.2) .1s both; }
+  .hero-label    { animation: fadeSlideUp .4s ease .05s both; }
+  .hero .hero-sub{ animation: fadeSlideUp .5s cubic-bezier(.22,.68,0,1.2) .3s both; }
+  .nav-logo      { animation: fadeSlideUp .4s ease .05s both; }
 
   /* Table rows */
   table.main-table tbody tr {
-    opacity: 0;
-    transform: translateX(-8px);
+    opacity:0; transform:translateX(-10px);
     transition: opacity .3s ease, transform .3s ease;
   }
   table.main-table tbody tr.row-in {
-    opacity: 1;
-    transform: translateX(0);
+    opacity:1; transform:translateX(0);
   }
   table.main-table tbody tr:hover td {
-    background: rgba(245,216,0,.04) !important;
-    transition: background .15s ease;
+    background:rgba(245,216,0,.04) !important;
+    transition:background .15s;
   }
+  .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  table.main-table { min-width:700px; }
+
 </style>
 </head>
 <body>
@@ -1085,289 +1026,313 @@
 
 <!-- CHARTS JS -->
 <script>
+// ─────────────────────────────────────────────
+//  ENJOY CLUB — Scroll-driven animations + lazy charts
+// ─────────────────────────────────────────────
+
 const mesi = ['Gen','Feb','Mar','Apr'];
 
-new Chart(document.getElementById('fitChart'), {
-  type: 'line',
-  data: {
-    labels: mesi,
-    datasets: [
-      { label: 'Daniela', data: [52,39,44,48], borderColor: '#F5D800', borderWidth: 2, tension: .3, pointRadius: 4, backgroundColor: 'transparent', spanGaps: true },
-      { label: 'Raffaella', data: [72,47,44,50], borderColor: '#81c784', borderWidth: 2, tension: .3, pointRadius: 4, backgroundColor: 'transparent', spanGaps: true },
-      { label: 'Martina', data: [35,31,8,14], borderColor: '#e53935', borderWidth: 2.5, tension: .3, pointRadius: 4, backgroundColor: 'transparent', spanGaps: true },
-      { label: 'Lucy', data: [25,45,0,33], borderColor: '#64b5f6', borderWidth: 2, tension: .3, pointRadius: 4, backgroundColor: 'transparent', spanGaps: false },
-      { label: 'Sara (C)', data: [26,30,47,55], borderColor: '#ba68c8', borderWidth: 2, tension: .3, pointRadius: 4, backgroundColor: 'transparent', spanGaps: true },
-      { label: 'Jessica', data: [28,37,25,null], borderColor: '#ff9800', borderWidth: 2, tension: .3, pointRadius: 4, backgroundColor: 'transparent', spanGaps: false, borderDash: [4,4] },
-    ]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    plugins: {
-      legend: { display: true, position: 'top', labels: { color: '#999', boxWidth: 12, font: { size: 11 }, padding: 12 } },
-      tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw}%` } }
+// ── 1. CHART REGISTRY  (config only, no Chart() yet) ──
+const CHART_DEFS = {
+
+  fitChart: {
+    type:'line',
+    data:{
+      labels:mesi,
+      datasets:[
+        {label:'Daniela',   data:[52,39,44,48], borderColor:'#F5D800', borderWidth:2,  tension:.35, pointRadius:4, pointHoverRadius:6, backgroundColor:'transparent', spanGaps:true},
+        {label:'Raffaella', data:[72,47,44,50], borderColor:'#81c784', borderWidth:2,  tension:.35, pointRadius:4, pointHoverRadius:6, backgroundColor:'transparent', spanGaps:true},
+        {label:'Martina',   data:[35,31,8,14],  borderColor:'#e53935', borderWidth:2.5,tension:.35, pointRadius:4, pointHoverRadius:6, backgroundColor:'transparent', spanGaps:true},
+        {label:'Lucy',      data:[25,45,0,33],  borderColor:'#64b5f6', borderWidth:2,  tension:.35, pointRadius:4, pointHoverRadius:6, backgroundColor:'transparent', spanGaps:false},
+        {label:'Sara (C)',  data:[26,30,47,55], borderColor:'#ba68c8', borderWidth:2,  tension:.35, pointRadius:4, pointHoverRadius:6, backgroundColor:'transparent', spanGaps:true},
+        {label:'Jessica',   data:[28,37,25,null],borderColor:'#ff9800',borderWidth:2, tension:.35, pointRadius:4, pointHoverRadius:6, backgroundColor:'transparent', spanGaps:false, borderDash:[5,4]},
+      ]
     },
-    scales: {
-      x: { grid: { color: 'rgba(255,255,255,.05)' }, ticks: { color: '#666' } },
-      y: { min: 0, max: 80, ticks: { callback: v => v + '%', color: '#666' }, grid: { color: 'rgba(255,255,255,.05)' } }
-    }
-  }
-});
-
-new Chart(document.getElementById('nuotoChart'), {
-  type: 'line',
-  data: {
-    labels: mesi,
-    datasets: [
-      { label: 'Marta', data: [80,55,57,73], borderColor: '#81c784', borderWidth: 2.5, tension: .3, pointRadius: 5, backgroundColor: 'transparent' },
-      { label: 'Andrea', data: [35,31,22,17], borderColor: '#e53935', borderWidth: 2, tension: .3, pointRadius: 4, backgroundColor: 'transparent' },
-    ]
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true,position:'top',labels:{color:'#999',boxWidth:12,font:{size:11},padding:12}},
+               tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.raw}%`}}},
+      scales:{x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#666'}},
+              y:{min:0,max:80,ticks:{callback:v=>v+'%',color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
   },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    plugins: {
-      legend: { display: true, position: 'top', labels: { color: '#999', boxWidth: 12, font: { size: 11 }, padding: 12 } },
-      tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw}%` } }
-    },
-    scales: {
-      x: { grid: { color: 'rgba(255,255,255,.05)' }, ticks: { color: '#666' } },
-      y: { min: 0, max: 90, ticks: { callback: v => v + '%', color: '#666' }, grid: { color: 'rgba(255,255,255,.05)' } }
-    }
-  }
-});
 
-new Chart(document.getElementById('volumeChart'), {
-  type: 'bar',
-  data: {
-    labels: ['Daniela','Martina','Jessica','Sara (C)','Raffaella','Lucy','Marta (N)','Andrea (N)','Non Ass.'],
-    datasets: [
-      { label: 'Gen', data: [27,40,39,27,18,8,10,23,83], backgroundColor: 'rgba(245,216,0,.9)' },
-      { label: 'Feb', data: [75,58,49,43,30,33,22,26,4], backgroundColor: 'rgba(129,194,132,.9)' },
-      { label: 'Mar', data: [43,38,28,17,16,21,28,9,27], backgroundColor: 'rgba(100,181,246,.9)' },
-      { label: 'Apr', data: [29,22,0,11,26,6,15,6,21], backgroundColor: 'rgba(186,104,200,.9)' },
-    ]
+  nuotoChart: {
+    type:'line',
+    data:{
+      labels:mesi,
+      datasets:[
+        {label:'Marta',  data:[80,55,57,73],borderColor:'#81c784',borderWidth:2.5,tension:.35,pointRadius:5,pointHoverRadius:7,backgroundColor:'transparent'},
+        {label:'Andrea', data:[35,31,22,17],borderColor:'#e53935',borderWidth:2,  tension:.35,pointRadius:4,pointHoverRadius:6,backgroundColor:'transparent'},
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true,position:'top',labels:{color:'#999',boxWidth:12,font:{size:11},padding:12}},
+               tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.raw}%`}}},
+      scales:{x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#666'}},
+              y:{min:0,max:90,ticks:{callback:v=>v+'%',color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
   },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    plugins: {
-      legend: { display: true, position: 'top', labels: { color: '#999', boxWidth: 12, font: { size: 11 }, padding: 10 } }
+
+  volumeChart:{
+    type:'bar',
+    data:{labels:['Daniela','Martina','Jessica','Sara (C)','Raffaella','Lucy','Marta (N)','Andrea (N)','Non Ass.'],
+      datasets:[
+        {label:'Gen',data:[27,40,39,27,18,8,10,23,83], backgroundColor:'rgba(245,216,0,.9)'},
+        {label:'Feb',data:[75,58,49,43,30,33,22,26,4],  backgroundColor:'rgba(129,194,132,.9)'},
+        {label:'Mar',data:[43,38,28,17,16,21,28,9,27],  backgroundColor:'rgba(100,181,246,.9)'},
+        {label:'Apr',data:[29,22,0,11,26,6,15,6,21],    backgroundColor:'rgba(186,104,200,.9)'},
+      ]
     },
-    scales: {
-      x: { stacked: true, grid: { display: false }, ticks: { color: '#666', font: { size: 10 } } },
-      y: { stacked: true, ticks: { color: '#666' }, grid: { color: 'rgba(255,255,255,.05)' } }
-    }
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true,position:'top',labels:{color:'#999',boxWidth:12,font:{size:11},padding:10}}},
+      scales:{x:{stacked:true,grid:{display:false},ticks:{color:'#666',font:{size:10}}},
+              y:{stacked:true,ticks:{color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
+  },
+
+  tipoVolChart:{
+    type:'bar',
+    data:{labels:['Walk In','Info Web','Phone In','Prova Web','Referral','Social','Email'],
+      datasets:[{data:[546,162,98,84,58,37,10],backgroundColor:['#F5D800','#64b5f6','#81c784','#ff9800','#e57373','#ba68c8','#4db6ac'],borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw} lead`}}},
+      scales:{x:{grid:{display:false},ticks:{color:'#666',font:{size:11}}},y:{ticks:{color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
+  },
+
+  tipoConvChart:{
+    type:'bar',
+    data:{labels:['Walk In','Info Web','Phone In','Prova Web','Referral','Social','Email'],
+      datasets:[{data:[42,10,30,11,59,11,40],backgroundColor:['#F5D800','#64b5f6','#81c784','#ff9800','#e57373','#ba68c8','#4db6ac'],borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw}%`}}},
+      scales:{x:{grid:{display:false},ticks:{color:'#666',font:{size:11}}},
+              y:{max:70,ticks:{callback:v=>v+'%',color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
+  },
+
+  tipoMeseChart:{
+    type:'bar',
+    data:{labels:['Gen','Feb','Mar','Apr'],datasets:[
+      {label:'Walk In', data:[160,193,121,72],backgroundColor:'#F5D800'},
+      {label:'Info Web',data:[54,41,43,24],  backgroundColor:'#64b5f6'},
+      {label:'Phone In',data:[38,32,19,9],   backgroundColor:'#81c784'},
+      {label:'Prova Web',data:[32,25,17,10], backgroundColor:'#ff9800'},
+      {label:'Referral', data:[0,13,24,21],  backgroundColor:'#e57373'},
+      {label:'Social',   data:[1,34,2,0],    backgroundColor:'#ba68c8'},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true,position:'top',labels:{color:'#999',boxWidth:10,font:{size:10},padding:10}}},
+      scales:{x:{stacked:true,grid:{display:false},ticks:{color:'#666'}},
+              y:{stacked:true,ticks:{color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
+  },
+
+  sedeCamTipoChart:{
+    type:'doughnut',
+    data:{labels:['Walk In','Info Web','Phone In','Referral','Prova Web','Social'],
+      datasets:[{data:[224,119,61,53,45,34],backgroundColor:['#F5D800','#64b5f6','#81c784','#e57373','#ff9800','#ba68c8'],borderWidth:0,hoverBorderWidth:2,hoverBorderColor:'#fff'}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'65%',
+      plugins:{legend:{display:true,position:'right',labels:{color:'#999',boxWidth:10,font:{size:10},padding:8}},
+               tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}`}}}}
+  },
+
+  sedeMedTipoChart:{
+    type:'doughnut',
+    data:{labels:['Walk In','Info Web','Prova Web','Phone In','Email','Referral'],
+      datasets:[{data:[322,43,39,37,5,5],backgroundColor:['#F5D800','#64b5f6','#ff9800','#81c784','#4db6ac','#e57373'],borderWidth:0,hoverBorderWidth:2,hoverBorderColor:'#fff'}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'65%',
+      plugins:{legend:{display:true,position:'right',labels:{color:'#999',boxWidth:10,font:{size:10},padding:8}},
+               tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}`}}}}
+  },
+
+  attVolChart:{
+    type:'bar',
+    data:{labels:['Gym Floor','Corsi Fitness','Nuoto Libero','Acqua Fitness','Nuoto Bambini','Nuoto Neonatale','Health Fitness','Personal Trainer','Scuola Nuoto Adulti'],
+      datasets:[{data:[367,253,163,141,82,73,25,18,14],backgroundColor:['#F5D800','#81c784','#64b5f6','#4db6ac','#ff9800','#e57373','#ba68c8','#ffb74d','#4fc3f7'],borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{x:{grid:{display:false},ticks:{color:'#666',font:{size:10},maxRotation:35,autoSkip:false}},
+              y:{ticks:{color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
+  },
+
+  attConvChart:{
+    type:'bar',
+    data:{labels:['Gym Floor','Corsi Fitness','Nuoto Libero','Acqua Fitness','Nuoto Bambini','Nuoto Neonatale','Health Fitness','Personal Trainer','Scuola Nuoto Adulti'],
+      datasets:[{data:[39,32,33,35,37,38,36,28,29],backgroundColor:['#F5D800','#81c784','#64b5f6','#4db6ac','#ff9800','#e57373','#ba68c8','#ffb74d','#4fc3f7'],borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw}%`}}},
+      scales:{x:{grid:{display:false},ticks:{color:'#666',font:{size:10},maxRotation:35,autoSkip:false}},
+              y:{max:50,ticks:{callback:v=>v+'%',color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
+  },
+
+  attMeseChart:{
+    type:'line',
+    data:{labels:['Gen','Feb','Mar','Apr'],datasets:[
+      {label:'Gym Floor',       data:[131,121,72,43],borderColor:'#F5D800',borderWidth:2,tension:.35,pointRadius:3,backgroundColor:'transparent'},
+      {label:'Corsi Fitness',   data:[78,88,61,26], borderColor:'#81c784',borderWidth:2,tension:.35,pointRadius:3,backgroundColor:'transparent'},
+      {label:'Nuoto Libero',    data:[61,46,32,24], borderColor:'#64b5f6',borderWidth:2,tension:.35,pointRadius:3,backgroundColor:'transparent'},
+      {label:'Acqua Fitness',   data:[40,47,33,21], borderColor:'#4db6ac',borderWidth:2,tension:.35,pointRadius:3,backgroundColor:'transparent'},
+      {label:'Nuoto Bambini',   data:[16,25,18,14], borderColor:'#ff9800',borderWidth:2,tension:.35,pointRadius:3,backgroundColor:'transparent'},
+      {label:'Nuoto Neonatale', data:[26,16,14,9],  borderColor:'#e57373',borderWidth:2,tension:.35,pointRadius:3,backgroundColor:'transparent'},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true,position:'top',labels:{color:'#999',boxWidth:10,font:{size:10},padding:10}}},
+      scales:{x:{grid:{display:false},ticks:{color:'#666'}},
+              y:{ticks:{color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
+  },
+
+  attCamChart:{
+    type:'doughnut',
+    data:{labels:['Gym Floor','Nuoto Bambini','Nuoto Neonatale','Corsi Fitness','Acqua Fitness','Nuoto Libero'],
+      datasets:[{data:[135,75,72,69,62,60],backgroundColor:['#F5D800','#ff9800','#e57373','#81c784','#4db6ac','#64b5f6'],borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
+      plugins:{legend:{display:true,position:'right',labels:{color:'#999',boxWidth:10,font:{size:10},padding:6}},
+               tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}`}}}}
+  },
+
+  attMedChart:{
+    type:'doughnut',
+    data:{labels:['Gym Floor','Corsi Fitness','Nuoto Libero','Acqua Fitness','Health Fitness','Personal Trainer'],
+      datasets:[{data:[232,184,103,79,15,10],backgroundColor:['#F5D800','#81c784','#64b5f6','#4db6ac','#ba68c8','#ffb74d'],borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
+      plugins:{legend:{display:true,position:'right',labels:{color:'#999',boxWidth:10,font:{size:10},padding:6}},
+               tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}`}}}}
+  },
+};
+
+const chartInstances = {};
+
+// ── 2. EASING helpers ──
+const easeOutQuart = t => 1 - Math.pow(1 - t, 4);
+const easeOutBack  = t => { const c1=1.70158,c3=c1+1; return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2); };
+const easeOutElastic = t => {
+  if(t===0||t===1) return t;
+  return Math.pow(2,-10*t)*Math.sin((t*10-0.75)*(2*Math.PI)/3)+1;
+};
+
+// ── 3. Number counter ──
+function animateCounter(el, duration = 900) {
+  const raw  = el.dataset.target || el.textContent.trim();
+  el.dataset.target = raw;
+  const num  = parseFloat(raw.replace(/[^0-9.]/g,''));
+  const suf  = raw.replace(/[0-9.]/g,'').trim();
+  if(isNaN(num)) return;
+  const isInt = Number.isInteger(num);
+  let start = null;
+  function step(ts) {
+    if(!start) start = ts;
+    const p = Math.min((ts - start)/duration, 1);
+    const v = easeOutQuart(p) * num;
+    el.textContent = (isInt ? Math.round(v) : v.toFixed(1)) + suf;
+    if(p < 1) requestAnimationFrame(step);
+    else el.textContent = raw;
   }
-});
-// === TIPO RICHIESTA ===
-const tipiLabels = ['Walk In','Info Web','Phone In','Prova Web','Referral','Social','Email'];
-const tipiVol = [546,162,98,84,58,37,10];
-const tipiConv = [42,10,30,11,59,11,40];
-const tipiColors = ['#F5D800','#64b5f6','#81c784','#ff9800','#e57373','#ba68c8','#4db6ac'];
+  requestAnimationFrame(step);
+}
 
-new Chart(document.getElementById('tipoVolChart'),{
-  type:'bar',
-  data:{labels:tipiLabels,datasets:[{data:tipiVol,backgroundColor:tipiColors,borderRadius:4}]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw} lead`}}},
-    scales:{x:{grid:{display:false},ticks:{color:'#666',font:{size:11}}},
-            y:{ticks:{color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
-});
+// ── 4. Scanline sweep on chart-box ──
+function scanlineEffect(box) {
+  const sweep = document.createElement('div');
+  sweep.style.cssText = `
+    position:absolute;inset:0;pointer-events:none;border-radius:6px;
+    background:linear-gradient(to bottom,transparent 0%,rgba(245,216,0,.07) 50%,transparent 100%);
+    background-size:100% 40%;background-repeat:no-repeat;
+    animation:scanSweep .9s cubic-bezier(.4,0,.2,1) forwards;
+    z-index:10;
+  `;
+  box.style.position = 'relative';
+  box.style.overflow = 'hidden';
+  box.appendChild(sweep);
+  setTimeout(() => sweep.remove(), 1000);
+}
 
-new Chart(document.getElementById('tipoConvChart'),{
-  type:'bar',
-  data:{labels:tipiLabels,datasets:[{data:tipiConv,backgroundColor:tipiColors,borderRadius:4}]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw}%`}}},
-    scales:{x:{grid:{display:false},ticks:{color:'#666',font:{size:11}}},
-            y:{max:70,ticks:{callback:v=>v+'%',color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
-});
-
-new Chart(document.getElementById('tipoMeseChart'),{
-  type:'bar',
-  data:{labels:['Gen','Feb','Mar','Apr'],datasets:[
-    {label:'Walk In',data:[160,193,121,72],backgroundColor:'#F5D800'},
-    {label:'Info Web',data:[54,41,43,24],backgroundColor:'#64b5f6'},
-    {label:'Phone In',data:[38,32,19,9],backgroundColor:'#81c784'},
-    {label:'Prova Web',data:[32,25,17,10],backgroundColor:'#ff9800'},
-    {label:'Referral',data:[0,13,24,21],backgroundColor:'#e57373'},
-    {label:'Social',data:[1,34,2,0],backgroundColor:'#ba68c8'},
-  ]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:true,position:'top',labels:{color:'#999',boxWidth:10,font:{size:10},padding:10}}},
-    scales:{x:{stacked:true,grid:{display:false},ticks:{color:'#666'}},
-            y:{stacked:true,ticks:{color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
-});
-
-// Sede tipo richiesta
-const sedeCamTipo=['Walk In','Info Web','Phone In','Referral','Prova Web','Social'];
-const sedeCamVol=[224,119,61,53,45,34];
-new Chart(document.getElementById('sedeCamTipoChart'),{
-  type:'doughnut',
-  data:{labels:sedeCamTipo,datasets:[{data:sedeCamVol,backgroundColor:['#F5D800','#64b5f6','#81c784','#e57373','#ff9800','#ba68c8'],borderWidth:0,hoverBorderWidth:2,hoverBorderColor:'#fff'}]},
-  options:{responsive:true,maintainAspectRatio:false,cutout:'65%',
-    plugins:{legend:{display:true,position:'right',labels:{color:'#999',boxWidth:10,font:{size:10},padding:8}},
-    tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}`}}}}
-});
-
-const sedeMedTipo=['Walk In','Info Web','Prova Web','Phone In','Email','Referral'];
-const sedeMedVol=[322,43,39,37,5,5];
-new Chart(document.getElementById('sedeMedTipoChart'),{
-  type:'doughnut',
-  data:{labels:sedeMedTipo,datasets:[{data:sedeMedVol,backgroundColor:['#F5D800','#64b5f6','#ff9800','#81c784','#4db6ac','#e57373'],borderWidth:0,hoverBorderWidth:2,hoverBorderColor:'#fff'}]},
-  options:{responsive:true,maintainAspectRatio:false,cutout:'65%',
-    plugins:{legend:{display:true,position:'right',labels:{color:'#999',boxWidth:10,font:{size:10},padding:8}},
-    tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}`}}}}
-});
-
-// === ATTIVITÀ ===
-const attLabels=['Gym Floor','Corsi Fitness','Nuoto Libero','Acqua Fitness','Nuoto Bambini','Nuoto Neonatale','Health Fitness','Personal Trainer','Scuola Nuoto Adulti'];
-const attVol=[367,253,163,141,82,73,25,18,14];
-const attConv=[39,32,33,35,37,38,36,28,29];
-const attColors=['#F5D800','#81c784','#64b5f6','#4db6ac','#ff9800','#e57373','#ba68c8','#ffb74d','#4fc3f7'];
-
-new Chart(document.getElementById('attVolChart'),{
-  type:'bar',
-  data:{labels:attLabels,datasets:[{data:attVol,backgroundColor:attColors,borderRadius:4}]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false}},
-    scales:{x:{grid:{display:false},ticks:{color:'#666',font:{size:10},maxRotation:35,autoSkip:false}},
-            y:{ticks:{color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
-});
-
-new Chart(document.getElementById('attConvChart'),{
-  type:'bar',
-  data:{labels:attLabels,datasets:[{data:attConv,backgroundColor:attColors,borderRadius:4}]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw}%`}}},
-    scales:{x:{grid:{display:false},ticks:{color:'#666',font:{size:10},maxRotation:35,autoSkip:false}},
-            y:{max:50,ticks:{callback:v=>v+'%',color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
-});
-
-new Chart(document.getElementById('attMeseChart'),{
-  type:'line',
-  data:{labels:['Gen','Feb','Mar','Apr'],datasets:[
-    {label:'Gym Floor',data:[131,121,72,43],borderColor:'#F5D800',borderWidth:2,tension:.3,pointRadius:3,backgroundColor:'transparent'},
-    {label:'Corsi Fitness',data:[78,88,61,26],borderColor:'#81c784',borderWidth:2,tension:.3,pointRadius:3,backgroundColor:'transparent'},
-    {label:'Nuoto Libero',data:[61,46,32,24],borderColor:'#64b5f6',borderWidth:2,tension:.3,pointRadius:3,backgroundColor:'transparent'},
-    {label:'Acqua Fitness',data:[40,47,33,21],borderColor:'#4db6ac',borderWidth:2,tension:.3,pointRadius:3,backgroundColor:'transparent'},
-    {label:'Nuoto Bambini',data:[16,25,18,14],borderColor:'#ff9800',borderWidth:2,tension:.3,pointRadius:3,backgroundColor:'transparent'},
-    {label:'Nuoto Neonatale',data:[26,16,14,9],borderColor:'#e57373',borderWidth:2,tension:.3,pointRadius:3,backgroundColor:'transparent'},
-  ]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:true,position:'top',labels:{color:'#999',boxWidth:10,font:{size:10},padding:10}}},
-    scales:{x:{grid:{display:false},ticks:{color:'#666'}},
-            y:{ticks:{color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
-});
-
-// Attività per sede
-new Chart(document.getElementById('attCamChart'),{
-  type:'doughnut',
-  data:{labels:['Gym Floor','Nuoto Bambini','Nuoto Neonatale','Corsi Fitness','Acqua Fitness','Nuoto Libero'],
-    datasets:[{data:[135,75,72,69,62,60],backgroundColor:['#F5D800','#ff9800','#e57373','#81c784','#4db6ac','#64b5f6'],borderWidth:0}]},
-  options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
-    plugins:{legend:{display:true,position:'right',labels:{color:'#999',boxWidth:10,font:{size:10},padding:6}},
-    tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}`}}}}
-});
-
-new Chart(document.getElementById('attMedChart'),{
-  type:'doughnut',
-  data:{labels:['Gym Floor','Corsi Fitness','Nuoto Libero','Acqua Fitness','Health Fitness','Personal Trainer'],
-    datasets:[{data:[232,184,103,79,15,10],backgroundColor:['#F5D800','#81c784','#64b5f6','#4db6ac','#ba68c8','#ffb74d'],borderWidth:0}]},
-  options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
-    plugins:{legend:{display:true,position:'right',labels:{color:'#999',boxWidth:10,font:{size:10},padding:6}},
-    tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}`}}}}
-});
-
-// ── INTERSECTION OBSERVER ANIMATIONS ──
+// ── 5. Main IntersectionObserver ──
 document.addEventListener('DOMContentLoaded', () => {
 
-  // Mark all animatable elements
-  const targets = document.querySelectorAll(
-    '.metric-card, .chart-box, .section-header, .alert-box, .month-card, .note-card, .sede-card'
-  );
-  targets.forEach(el => el.classList.add('anim-ready'));
+  // Mark everything that should animate
+  const animSelectors = '.metric-card,.chart-box,.section-header,.alert-box,.month-card,.note-card,.sede-card';
+  document.querySelectorAll(animSelectors).forEach(el => el.classList.add('anim-ready'));
 
+  // Stagger delay per child index within parent
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const siblings = Array.from(el.parentElement.children).filter(c => c.classList.contains('anim-ready') || c.classList.contains('anim-in'));
-      const idx = siblings.indexOf(el);
-      el.style.animationDelay = (idx * 80) + 'ms';
+      if(!entry.isIntersecting) return;
+      const el    = entry.target;
+      const peers = Array.from(el.parentElement.children).filter(c => c.classList.contains('anim-ready'));
+      const idx   = peers.indexOf(el);
+      el.style.animationDelay = (idx * 75) + 'ms';
+      el.classList.remove('anim-ready');
       el.classList.add('anim-in');
+
+      // Counter on metric vals
+      el.querySelectorAll('.metric-val').forEach(v => {
+        setTimeout(() => animateCounter(v, 800), idx * 75 + 200);
+      });
+
       io.unobserve(el);
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.15, rootMargin:'0px 0px -40px 0px' });
 
-  targets.forEach(el => io.observe(el));
+  document.querySelectorAll(animSelectors).forEach(el => io.observe(el));
 
-  // Table row stagger
-  const rows = document.querySelectorAll('table.main-table tbody tr');
-  const rowObserver = new IntersectionObserver((entries) => {
+  // ── 6. Lazy chart init on scroll ──
+  const chartIO = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const tbody = entry.target.closest('tbody');
-      Array.from(tbody.querySelectorAll('tr')).forEach((row, i) => {
-        setTimeout(() => row.classList.add('row-in'), i * 60);
+      if(!entry.isIntersecting) return;
+      const canvas = entry.target;
+      const id     = canvas.id;
+      if(!CHART_DEFS[id] || chartInstances[id]) return;
+
+      // Scanline on parent box
+      const box = canvas.closest('.chart-box');
+      if(box) setTimeout(() => scanlineEffect(box), 100);
+
+      // Stagger delay per bar / point
+      const def = JSON.parse(JSON.stringify(CHART_DEFS[id]));
+      const type = def.type;
+
+      if(type === 'bar') {
+        def.options.animation = {
+          duration: 900,
+          easing: 'easeOutQuart',
+          delay: ctx => (ctx.type==='data') ? ctx.dataIndex*60 + ctx.datasetIndex*100 : 0,
+        };
+      } else if(type === 'line') {
+        def.options.animation = {
+          duration: 800,
+          easing: 'easeOutQuart',
+          delay: ctx => (ctx.type==='data') ? ctx.dataIndex*90 + ctx.datasetIndex*150 : 0,
+        };
+      } else if(type === 'doughnut') {
+        def.options.animation = {
+          animateRotate: true,
+          animateScale: true,
+          duration: 1000,
+          easing: 'easeOutBack',
+          delay: ctx => ctx.dataIndex * 80,
+        };
+      }
+
+      chartInstances[id] = new Chart(canvas, def);
+      chartIO.unobserve(canvas);
+    });
+  }, { threshold: 0.2, rootMargin:'0px 0px -30px 0px' });
+
+  Object.keys(CHART_DEFS).forEach(id => {
+    const el = document.getElementById(id);
+    if(el) chartIO.observe(el);
+  });
+
+  // ── 7. Table rows stagger ──
+  const tableIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(!entry.isIntersecting) return;
+      entry.target.closest('tbody').querySelectorAll('tr').forEach((row, i) => {
+        setTimeout(() => row.classList.add('row-in'), i * 55);
       });
-      rowObserver.unobserve(entry.target);
+      tableIO.unobserve(entry.target);
     });
   }, { threshold: 0.1 });
-  if (rows.length) rowObserver.observe(rows[0]);
-
-  // Number counter for metric values
-  const counterEls = document.querySelectorAll('.metric-val');
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const text = el.textContent.trim();
-      const num = parseFloat(text.replace(/[^0-9.]/g, ''));
-      const suffix = text.replace(/[0-9.]/g, '').trim();
-      if (isNaN(num) || num === 0) return;
-      let start = null;
-      const duration = 900;
-      const easeOut = t => 1 - Math.pow(1 - t, 3);
-      function step(ts) {
-        if (!start) start = ts;
-        const progress = Math.min((ts - start) / duration, 1);
-        const val = easeOut(progress) * num;
-        const disp = Number.isInteger(num) ? Math.round(val) : val.toFixed(1);
-        el.textContent = disp + (suffix ? suffix : '');
-        if (progress < 1) requestAnimationFrame(step);
-        else el.textContent = text;
-      }
-      requestAnimationFrame(step);
-      counterObserver.unobserve(el);
-    });
-  }, { threshold: 0.5 });
-  counterEls.forEach(el => counterObserver.observe(el));
+  const firstRow = document.querySelector('table.main-table tbody tr');
+  if(firstRow) tableIO.observe(firstRow);
 
 });
-
-// ── CHART.JS GLOBAL DEFAULTS ──
-Chart.defaults.animation = {
-  duration: 1100,
-  easing: 'easeOutQuart',
-  delay: (ctx) => {
-    if (ctx.type === 'data' && ctx.mode === 'default') {
-      return ctx.dataIndex * 55 + ctx.datasetIndex * 120;
-    }
-    return 0;
-  }
-};
-Chart.defaults.transitions = {
-  active: { animation: { duration: 300 } }
-};
-
-// Override line charts with draw animation
-Chart.defaults.datasets.line = {
-  ...Chart.defaults.datasets.line,
-  animation: {
-    x: { duration: 0 },
-    y: { duration: 800, easing: 'easeOutQuart', delay: (ctx) => ctx.dataIndex * 80 }
-  }
-};
-
 </script>
+
 
 </html>
