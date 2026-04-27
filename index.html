@@ -822,6 +822,161 @@
   </div>
 </section>
 
+<!-- TIPO RICHIESTA -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Canali di ingresso</div>
+      <div class="section-title">Tipo richiesta</div>
+      <div class="section-note">Come arrivano i lead — e quanto convertono. Il REFERRAL ha il tasso più alto (59%) ma pesa solo il 6% del volume totale.</div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-box">
+        <div class="chart-title">Volume lead per tipo richiesta</div>
+        <div style="position:relative;height:280px"><canvas id="tipoVolChart" role="img" aria-label="Volume lead per tipo richiesta"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Tasso conversione per tipo richiesta (%)</div>
+        <div style="position:relative;height:280px"><canvas id="tipoConvChart" role="img" aria-label="Conversione per tipo richiesta"></canvas></div>
+      </div>
+    </div>
+    <div style="margin-top:16px">
+      <div class="chart-box">
+        <div class="chart-title">Evoluzione mensile tipo richiesta — volume</div>
+        <div style="position:relative;height:220px"><canvas id="tipoMeseChart" role="img" aria-label="Evoluzione mensile tipo richiesta"></canvas></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+      <div class="alert-box ok">
+        <div class="alert-title">Referral — canale più efficiente</div>
+        <div class="alert-body"><strong>59% di conversione</strong> su 58 lead. Ma Camuzzago genera 53 referral, Meda solo 5. Il word-of-mouth è quasi assente nella sede di Meda: nessun programma strutturato di "porta un amico".</div>
+      </div>
+      <div class="alert-box danger">
+        <div class="alert-title">Web (Info + Prova) — volume alto, conversione bassa</div>
+        <div class="alert-body">246 lead digitali (25% del totale) convertono solo al <strong>10–11%</strong>. Sono lead freddi che arrivano al CRM senza essere stati riscaldati. Il follow-up tempestivo è determinante — e invece spesso finiscono tra i non assegnati.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="section-label" style="margin-bottom:12px">Tipo richiesta per sede</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="chart-box">
+          <div class="chart-title">Camuzzago — mix canali</div>
+          <div style="position:relative;height:200px"><canvas id="sedeCamTipoChart" role="img" aria-label="Tipo richiesta Camuzzago"></canvas></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">Meda — mix canali</div>
+          <div style="position:relative;height:200px"><canvas id="sedeMedTipoChart" role="img" aria-label="Tipo richiesta Meda"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCE E MEDIUM -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Tracciamento digitale</div>
+      <div class="section-title">Source &amp; Medium</div>
+      <div class="section-note">Il 79.6% dei lead non ha source/medium tracciato. Dato strutturalmente cieco per qualsiasi analisi marketing.</div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric-card alert">
+        <div class="metric-tag">Non tracciato</div>
+        <div class="metric-val red">79.6%</div>
+        <div class="metric-desc">792 lead senza source</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-tag">SitoWeb</div>
+        <div class="metric-val" style="color:#ff9800">195</div>
+        <div class="metric-desc">conv. 11% — unico source tracciato</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-tag">Instagram</div>
+        <div class="metric-val" style="color:var(--muted)">8</div>
+        <div class="metric-desc">conv. 25% — volume marginale</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-tag">Lead web persi</div>
+        <div class="metric-val red">~170</div>
+        <div class="metric-desc">stima lead digitali non assegnati</div>
+      </div>
+    </div>
+
+    <div class="chart-grid" style="margin-top:16px">
+      <div class="chart-box">
+        <div class="chart-title">Performance medium sito web (lead e conversioni)</div>
+        <div style="position:relative;height:260px"><canvas id="mediumChart" role="img" aria-label="Performance medium sito web"></canvas></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6">
+          <strong style="color:#fff">HeroNuotoNeonatale</strong> è il medium con la conversione più alta (22%) — la landing page specifica per il nuoto neonatale funziona. <strong style="color:#fff">Footer e Header</strong> generano volume ma convertono male (6–10%): CTA generiche, lead poco qualificati.
+        </div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Source per mese</div>
+        <div style="position:relative;height:260px"><canvas id="sourceMeseChart" role="img" aria-label="Source per mese"></canvas></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6">
+          Il volume del sito web decresce progressivamente (69 → 26). O il traffico cala, o il tracciamento peggiora. Il dato non tracciato rimane costante in percentuale: il problema è sistemico, non stagionale.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ATTIVITÀ DI INTERESSE -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Domanda di mercato</div>
+      <div class="section-title">Attività di interesse</div>
+      <div class="section-note">Cosa cercano i lead — per volume e per tasso di conversione. Alcuni interessi convertono molto meglio di altri.</div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-box">
+        <div class="chart-title">Volume richieste per attività</div>
+        <div style="position:relative;height:300px"><canvas id="attVolChart" role="img" aria-label="Volume per attività"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Tasso conversione per attività (%)</div>
+        <div style="position:relative;height:300px"><canvas id="attConvChart" role="img" aria-label="Conversione per attività"></canvas></div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="chart-box">
+        <div class="chart-title">Evoluzione mensile — attività principali (volume)</div>
+        <div style="position:relative;height:220px"><canvas id="attMeseChart" role="img" aria-label="Evoluzione mensile attività"></canvas></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+      <div class="chart-box">
+        <div class="chart-title">Mix attività — Camuzzago</div>
+        <div style="position:relative;height:220px"><canvas id="attCamChart" role="img" aria-label="Attività Camuzzago"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Mix attività — Meda</div>
+        <div style="position:relative;height:220px"><canvas id="attMedChart" role="img" aria-label="Attività Meda"></canvas></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+      <div class="alert-box ok">
+        <div class="alert-title">Gym Floor — motore del volume</div>
+        <div class="alert-body"><strong>367 richieste</strong>, 39% di conversione. È il prodotto principale: attrae il maggior numero di lead e converte bene. Il calo mensile (131 → 43) segue la stagionalità normale primo trimestre.</div>
+      </div>
+      <div class="alert-box info">
+        <div class="alert-title">Referral nascosto — Camuzzago vs Meda</div>
+        <div class="alert-body">Camuzzago ha un mix molto più bilanciato tra fitness e nuoto, con 72 richieste di nuoto neonatale vs <strong>zero a Meda</strong>. Meda è quasi esclusivamente fitness + nuoto libero. Offerta diversa, mercato diverso: le strategie di acquisizione non possono essere identiche per le due sedi.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">enjoy <span>club</span></div>
@@ -902,6 +1057,152 @@ new Chart(document.getElementById('volumeChart'), {
     }
   }
 });
+// === TIPO RICHIESTA ===
+const tipiLabels = ['Walk In','Info Web','Phone In','Prova Web','Referral','Social','Email'];
+const tipiVol = [546,162,98,84,58,37,10];
+const tipiConv = [42,10,30,11,59,11,40];
+const tipiColors = ['#F5D800','#64b5f6','#81c784','#ff9800','#e57373','#ba68c8','#4db6ac'];
+
+new Chart(document.getElementById('tipoVolChart'),{
+  type:'bar',
+  data:{labels:tipiLabels,datasets:[{data:tipiVol,backgroundColor:tipiColors,borderRadius:4}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw} lead`}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#666',font:{size:11}}},
+            y:{ticks:{color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
+});
+
+new Chart(document.getElementById('tipoConvChart'),{
+  type:'bar',
+  data:{labels:tipiLabels,datasets:[{data:tipiConv,backgroundColor:tipiColors,borderRadius:4}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw}%`}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#666',font:{size:11}}},
+            y:{max:70,ticks:{callback:v=>v+'%',color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
+});
+
+new Chart(document.getElementById('tipoMeseChart'),{
+  type:'bar',
+  data:{labels:['Gen','Feb','Mar','Apr'],datasets:[
+    {label:'Walk In',data:[160,193,121,72],backgroundColor:'#F5D800'},
+    {label:'Info Web',data:[54,41,43,24],backgroundColor:'#64b5f6'},
+    {label:'Phone In',data:[38,32,19,9],backgroundColor:'#81c784'},
+    {label:'Prova Web',data:[32,25,17,10],backgroundColor:'#ff9800'},
+    {label:'Referral',data:[0,13,24,21],backgroundColor:'#e57373'},
+    {label:'Social',data:[1,34,2,0],backgroundColor:'#ba68c8'},
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:true,position:'top',labels:{color:'#999',boxWidth:10,font:{size:10},padding:10}}},
+    scales:{x:{stacked:true,grid:{display:false},ticks:{color:'#666'}},
+            y:{stacked:true,ticks:{color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
+});
+
+// Sede tipo richiesta
+const sedeCamTipo=['Walk In','Info Web','Phone In','Referral','Prova Web','Social'];
+const sedeCamVol=[224,119,61,53,45,34];
+new Chart(document.getElementById('sedeCamTipoChart'),{
+  type:'doughnut',
+  data:{labels:sedeCamTipo,datasets:[{data:sedeCamVol,backgroundColor:['#F5D800','#64b5f6','#81c784','#e57373','#ff9800','#ba68c8'],borderWidth:0,hoverBorderWidth:2,hoverBorderColor:'#fff'}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'65%',
+    plugins:{legend:{display:true,position:'right',labels:{color:'#999',boxWidth:10,font:{size:10},padding:8}},
+    tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}`}}}}
+});
+
+const sedeMedTipo=['Walk In','Info Web','Prova Web','Phone In','Email','Referral'];
+const sedeMedVol=[322,43,39,37,5,5];
+new Chart(document.getElementById('sedeMedTipoChart'),{
+  type:'doughnut',
+  data:{labels:sedeMedTipo,datasets:[{data:sedeMedVol,backgroundColor:['#F5D800','#64b5f6','#ff9800','#81c784','#4db6ac','#e57373'],borderWidth:0,hoverBorderWidth:2,hoverBorderColor:'#fff'}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'65%',
+    plugins:{legend:{display:true,position:'right',labels:{color:'#999',boxWidth:10,font:{size:10},padding:8}},
+    tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}`}}}}
+});
+
+// === SOURCE & MEDIUM ===
+new Chart(document.getElementById('mediumChart'),{
+  type:'bar',
+  data:{labels:['Footer','Header','Hero\nNuotoNeo','Hero\nCamuzzago','Hero\nNuotoBaby','Hero\nAerobica'],
+    datasets:[
+      {label:'Lead',data:[87,35,32,28,12,1],backgroundColor:'rgba(245,216,0,.7)',borderRadius:4},
+      {label:'Sales',data:[9,2,7,3,0,0],backgroundColor:'rgba(76,175,80,.7)',borderRadius:4},
+    ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:true,position:'top',labels:{color:'#999',boxWidth:10,font:{size:10},padding:10}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#666',font:{size:10}}},
+            y:{ticks:{color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
+});
+
+new Chart(document.getElementById('sourceMeseChart'),{
+  type:'bar',
+  data:{labels:['Gen','Feb','Mar','Apr'],datasets:[
+    {label:'Non tracciato',data:[218,286,178,110],backgroundColor:'rgba(100,100,100,.6)',borderRadius:3},
+    {label:'SitoWeb',data:[69,56,44,26],backgroundColor:'rgba(245,216,0,.8)',borderRadius:3},
+    {label:'Instagram',data:[2,1,5,0],backgroundColor:'rgba(186,104,200,.8)',borderRadius:3},
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:true,position:'top',labels:{color:'#999',boxWidth:10,font:{size:10},padding:10}}},
+    scales:{x:{stacked:true,grid:{display:false},ticks:{color:'#666'}},
+            y:{stacked:true,ticks:{color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
+});
+
+// === ATTIVITÀ ===
+const attLabels=['Gym Floor','Corsi Fitness','Nuoto Libero','Acqua Fitness','Nuoto Bambini','Nuoto Neonatale','Health Fitness','Personal Trainer','Scuola Nuoto Adulti'];
+const attVol=[367,253,163,141,82,73,25,18,14];
+const attConv=[39,32,33,35,37,38,36,28,29];
+const attColors=['#F5D800','#81c784','#64b5f6','#4db6ac','#ff9800','#e57373','#ba68c8','#ffb74d','#4fc3f7'];
+
+new Chart(document.getElementById('attVolChart'),{
+  type:'bar',
+  data:{labels:attLabels,datasets:[{data:attVol,backgroundColor:attColors,borderRadius:4}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{x:{grid:{display:false},ticks:{color:'#666',font:{size:10},maxRotation:35,autoSkip:false}},
+            y:{ticks:{color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
+});
+
+new Chart(document.getElementById('attConvChart'),{
+  type:'bar',
+  data:{labels:attLabels,datasets:[{data:attConv,backgroundColor:attColors,borderRadius:4}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw}%`}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#666',font:{size:10},maxRotation:35,autoSkip:false}},
+            y:{max:50,ticks:{callback:v=>v+'%',color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
+});
+
+new Chart(document.getElementById('attMeseChart'),{
+  type:'line',
+  data:{labels:['Gen','Feb','Mar','Apr'],datasets:[
+    {label:'Gym Floor',data:[131,121,72,43],borderColor:'#F5D800',borderWidth:2,tension:.3,pointRadius:3,backgroundColor:'transparent'},
+    {label:'Corsi Fitness',data:[78,88,61,26],borderColor:'#81c784',borderWidth:2,tension:.3,pointRadius:3,backgroundColor:'transparent'},
+    {label:'Nuoto Libero',data:[61,46,32,24],borderColor:'#64b5f6',borderWidth:2,tension:.3,pointRadius:3,backgroundColor:'transparent'},
+    {label:'Acqua Fitness',data:[40,47,33,21],borderColor:'#4db6ac',borderWidth:2,tension:.3,pointRadius:3,backgroundColor:'transparent'},
+    {label:'Nuoto Bambini',data:[16,25,18,14],borderColor:'#ff9800',borderWidth:2,tension:.3,pointRadius:3,backgroundColor:'transparent'},
+    {label:'Nuoto Neonatale',data:[26,16,14,9],borderColor:'#e57373',borderWidth:2,tension:.3,pointRadius:3,backgroundColor:'transparent'},
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:true,position:'top',labels:{color:'#999',boxWidth:10,font:{size:10},padding:10}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#666'}},
+            y:{ticks:{color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
+});
+
+// Attività per sede
+new Chart(document.getElementById('attCamChart'),{
+  type:'doughnut',
+  data:{labels:['Gym Floor','Nuoto Bambini','Nuoto Neonatale','Corsi Fitness','Acqua Fitness','Nuoto Libero'],
+    datasets:[{data:[135,75,72,69,62,60],backgroundColor:['#F5D800','#ff9800','#e57373','#81c784','#4db6ac','#64b5f6'],borderWidth:0}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
+    plugins:{legend:{display:true,position:'right',labels:{color:'#999',boxWidth:10,font:{size:10},padding:6}},
+    tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}`}}}}
+});
+
+new Chart(document.getElementById('attMedChart'),{
+  type:'doughnut',
+  data:{labels:['Gym Floor','Corsi Fitness','Nuoto Libero','Acqua Fitness','Health Fitness','Personal Trainer'],
+    datasets:[{data:[232,184,103,79,15,10],backgroundColor:['#F5D800','#81c784','#64b5f6','#4db6ac','#ba68c8','#ffb74d'],borderWidth:0}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
+    plugins:{legend:{display:true,position:'right',labels:{color:'#999',boxWidth:10,font:{size:10},padding:6}},
+    tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}`}}}}
+});
 </script>
-</body>
+
 </html>
