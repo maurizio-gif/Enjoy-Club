@@ -351,6 +351,126 @@
     .month-grid { grid-template-columns: 1fr !important; }
     .metric-val { font-size: 22px; }
   }
+
+  /* ── ENTRANCE ANIMATIONS ── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes glowPulse {
+    0%,100% { text-shadow: 0 0 8px rgba(245,216,0,.4); }
+    50%      { text-shadow: 0 0 22px rgba(245,216,0,.9), 0 0 40px rgba(245,216,0,.4); }
+  }
+  @keyframes scanLine {
+    0%   { background-position: 0 -100%; }
+    100% { background-position: 0 200%; }
+  }
+  @keyframes borderGlow {
+    0%,100% { border-color: var(--border); }
+    50%      { border-color: rgba(245,216,0,.6); box-shadow: 0 0 18px rgba(245,216,0,.15); }
+  }
+  @keyframes countUp {
+    from { opacity: 0; transform: translateY(10px) scale(.9); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes barReveal {
+    from { clip-path: inset(0 100% 0 0); opacity: 0; }
+    to   { clip-path: inset(0 0% 0 0);   opacity: 1; }
+  }
+
+  .anim-ready { opacity: 0; }
+  .anim-in {
+    animation: fadeSlideUp .55s cubic-bezier(.22,.68,0,1.2) forwards;
+  }
+  .anim-in-fast {
+    animation: fadeSlideUp .35s cubic-bezier(.22,.68,0,1.2) forwards;
+  }
+
+  /* Metric card glow on entry */
+  .metric-card.anim-in {
+    animation: fadeSlideUp .5s cubic-bezier(.22,.68,0,1.2) forwards,
+               borderGlow 1.8s ease-in-out .5s 1;
+  }
+  .metric-val { animation: countUp .4s ease forwards; }
+
+  /* Chart box reveal */
+  .chart-box.anim-ready { opacity: 0; transform: translateY(20px); }
+  .chart-box.anim-in {
+    animation: fadeSlideUp .6s cubic-bezier(.22,.68,0,1.2) forwards;
+  }
+
+  /* Scanline overlay on chart boxes during load */
+  .chart-box::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(245,216,0,.04) 50%, transparent 60%);
+    background-size: 100% 300%;
+    pointer-events: none;
+    border-radius: 6px;
+    animation: scanLine 1.2s ease-out 1;
+    opacity: 0;
+  }
+  .chart-box { position: relative; overflow: hidden; }
+  .chart-box.anim-in::after { opacity: 1; }
+
+  /* Section header slide */
+  .section-header.anim-ready { opacity: 0; transform: translateX(-16px); }
+  .section-header.anim-in {
+    animation: fadeSlideUp .45s cubic-bezier(.22,.68,0,1.2) forwards;
+  }
+
+  /* Alert boxes stagger */
+  .alert-box.anim-ready { opacity: 0; transform: translateX(-8px); }
+  .alert-box.anim-in {
+    animation: fadeSlideUp .45s cubic-bezier(.22,.68,0,1.2) forwards;
+  }
+
+  /* Month cards */
+  .month-card.anim-ready { opacity: 0; transform: scale(.96) translateY(12px); }
+  .month-card.anim-in {
+    animation: fadeSlideUp .5s cubic-bezier(.22,.68,0,1.2) forwards;
+  }
+
+  /* Note cards */
+  .note-card.anim-ready { opacity: 0; transform: translateY(16px); }
+  .note-card.anim-in {
+    animation: fadeSlideUp .5s cubic-bezier(.22,.68,0,1.2) forwards;
+  }
+
+  /* Hero title letters */
+  .hero h1 { overflow: hidden; }
+  @keyframes heroReveal {
+    from { opacity: 0; transform: translateY(40px) skewY(2deg); }
+    to   { opacity: 1; transform: translateY(0) skewY(0); }
+  }
+  .hero h1 { animation: heroReveal .7s cubic-bezier(.22,.68,0,1.2) .1s both; }
+  .hero .hero-label { animation: fadeIn .5s ease .05s both; }
+  .hero .hero-sub  { animation: fadeSlideUp .6s cubic-bezier(.22,.68,0,1.2) .35s both; }
+
+  /* Metric val glow for yellow ones */
+  .metric-val.yellow { animation: countUp .5s ease forwards, glowPulse 2s ease 1s 2; }
+
+  /* Nav logo */
+  .nav-logo { animation: fadeIn .4s ease both; }
+
+  /* Table rows */
+  table.main-table tbody tr {
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  table.main-table tbody tr.row-in {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  table.main-table tbody tr:hover td {
+    background: rgba(245,216,0,.04) !important;
+    transition: background .15s ease;
+  }
 </style>
 </head>
 <body>
@@ -1156,6 +1276,98 @@ new Chart(document.getElementById('attMedChart'),{
     plugins:{legend:{display:true,position:'right',labels:{color:'#999',boxWidth:10,font:{size:10},padding:6}},
     tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}`}}}}
 });
+
+// ── INTERSECTION OBSERVER ANIMATIONS ──
+document.addEventListener('DOMContentLoaded', () => {
+
+  // Mark all animatable elements
+  const targets = document.querySelectorAll(
+    '.metric-card, .chart-box, .section-header, .alert-box, .month-card, .note-card, .sede-card'
+  );
+  targets.forEach(el => el.classList.add('anim-ready'));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const siblings = Array.from(el.parentElement.children).filter(c => c.classList.contains('anim-ready') || c.classList.contains('anim-in'));
+      const idx = siblings.indexOf(el);
+      el.style.animationDelay = (idx * 80) + 'ms';
+      el.classList.add('anim-in');
+      io.unobserve(el);
+    });
+  }, { threshold: 0.12 });
+
+  targets.forEach(el => io.observe(el));
+
+  // Table row stagger
+  const rows = document.querySelectorAll('table.main-table tbody tr');
+  const rowObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const tbody = entry.target.closest('tbody');
+      Array.from(tbody.querySelectorAll('tr')).forEach((row, i) => {
+        setTimeout(() => row.classList.add('row-in'), i * 60);
+      });
+      rowObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.1 });
+  if (rows.length) rowObserver.observe(rows[0]);
+
+  // Number counter for metric values
+  const counterEls = document.querySelectorAll('.metric-val');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const text = el.textContent.trim();
+      const num = parseFloat(text.replace(/[^0-9.]/g, ''));
+      const suffix = text.replace(/[0-9.]/g, '').trim();
+      if (isNaN(num) || num === 0) return;
+      let start = null;
+      const duration = 900;
+      const easeOut = t => 1 - Math.pow(1 - t, 3);
+      function step(ts) {
+        if (!start) start = ts;
+        const progress = Math.min((ts - start) / duration, 1);
+        const val = easeOut(progress) * num;
+        const disp = Number.isInteger(num) ? Math.round(val) : val.toFixed(1);
+        el.textContent = disp + (suffix ? suffix : '');
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = text;
+      }
+      requestAnimationFrame(step);
+      counterObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counterEls.forEach(el => counterObserver.observe(el));
+
+});
+
+// ── CHART.JS GLOBAL DEFAULTS ──
+Chart.defaults.animation = {
+  duration: 1100,
+  easing: 'easeOutQuart',
+  delay: (ctx) => {
+    if (ctx.type === 'data' && ctx.mode === 'default') {
+      return ctx.dataIndex * 55 + ctx.datasetIndex * 120;
+    }
+    return 0;
+  }
+};
+Chart.defaults.transitions = {
+  active: { animation: { duration: 300 } }
+};
+
+// Override line charts with draw animation
+Chart.defaults.datasets.line = {
+  ...Chart.defaults.datasets.line,
+  animation: {
+    x: { duration: 0 },
+    y: { duration: 800, easing: 'easeOutQuart', delay: (ctx) => ctx.dataIndex * 80 }
+  }
+};
+
 </script>
 
 </html>
