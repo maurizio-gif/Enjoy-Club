@@ -427,7 +427,7 @@
   <div class="container">
     <div class="hero-label">Analisi CRM · gen–apr 2026</div>
     <h1>Performance<br><span>Consulenti</span></h1>
-    <p class="hero-sub">995 lead elaborati · 324 conversioni · 9 consulenti attive · 2 sedi — Camuzzago e Meda</p>
+    <p class="hero-sub">995 lead elaborati · 23 rinnovi separati · 972 nuovi lead · 301 conversioni nette · 9 consulenti attive · 2 sedi</p>
   </div>
 </div>
 
@@ -441,13 +441,13 @@
     <div class="metric-row">
       <div class="metric-card">
         <div class="metric-tag">Lead totali</div>
-        <div class="metric-val yellow">995</div>
-        <div class="metric-desc">gen–apr 2026</div>
+        <div class="metric-val yellow">972</div>
+        <div class="metric-desc">nuovi lead · 23 rinnovi esclusi</div>
       </div>
       <div class="metric-card highlight">
         <div class="metric-tag">Conversioni (SALES)</div>
-        <div class="metric-val yellow">324</div>
-        <div class="metric-desc">tasso medio 32.6%</div>
+        <div class="metric-val yellow">301</div>
+        <div class="metric-desc">tasso medio 30.9% su nuovi lead</div>
       </div>
       <div class="metric-card alert">
         <div class="metric-tag">Non assegnati</div>
@@ -566,20 +566,20 @@
           <tr>
             <td style="color:var(--muted)">7</td>
             <td><span class="name-cell">Lucy</span><span class="dept-pill pill-fitness">Fitness</span></td>
-            <td>68</td>
+            <td>52 <span style="font-size:10px;color:var(--muted)">(+16 rinnovi)</span></td>
             <td>88.2%</td>
-            <td>19 &nbsp;<div class="bar-wrap"><span class="bar-fill" style="background:#ff9800;width:40%"></span></div></td>
-            <td><span class="conv-num" style="color:#ff9800">27.9%</span></td>
+            <td>8 <span style="font-size:10px;color:var(--muted)">(nuovi)</span>&nbsp;<div class="bar-wrap"><span class="bar-fill" style="background:var(--red);width:21%"></span></div></td>
+            <td><span class="conv-num" style="color:var(--red)">15.4%</span> <span style="font-size:10px;color:var(--muted)">vs 27.9% lordo</span></td>
             <td style="color:var(--green)">36.8%</td>
-            <td><span class="flag flag-warn">Marzo a zero</span></td>
+            <td><span class="flag flag-danger">Conv reale -13pp</span></td>
           </tr>
           <tr>
             <td style="color:var(--muted)">8</td>
             <td><span class="name-cell">Martina</span><span class="dept-pill pill-fitness">Fitness</span></td>
-            <td>158</td>
+            <td>151 <span style="font-size:10px;color:var(--muted)">(+7 rinnovi)</span></td>
             <td>78.5%</td>
-            <td>38 &nbsp;<div class="bar-wrap"><span class="bar-fill" style="background:var(--red);width:35%"></span></div></td>
-            <td><span class="conv-num" style="color:var(--red)">24.1%</span></td>
+            <td>32 <span style="font-size:10px;color:var(--muted)">(nuovi)</span>&nbsp;<div class="bar-wrap"><span class="bar-fill" style="background:var(--red);width:30%"></span></div></td>
+            <td><span class="conv-num" style="color:var(--red)">21.2%</span> <span style="font-size:10px;color:var(--muted)">vs 24.1% lordo</span></td>
             <td style="color:var(--muted)">5.7%</td>
             <td><span class="flag flag-danger">Calo critico</span></td>
           </tr>
@@ -595,6 +595,72 @@
           </tr>
         </tbody>
       </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- RINNOVI -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Gestione socie esistenti</div>
+      <div class="section-title">Rinnovi — separati dall'acquisizione</div>
+      <div class="section-note">23 rinnovi identificati nelle note CRM · 22 a febbraio · solo Lucy e Martina · tutti a Meda · esclusi da tutti i conteggi del report</div>
+    </div>
+
+    <div class="metric-row" style="grid-template-columns:repeat(4,1fr)">
+      <div class="metric-card">
+        <div class="metric-tag">Rinnovi totali rilevati</div>
+        <div class="metric-val" style="color:#ff9800">23</div>
+        <div class="metric-desc">su 995 record · 2.3% del totale</div>
+      </div>
+      <div class="metric-card alert">
+        <div class="metric-tag">Concentrazione temporale</div>
+        <div class="metric-val red">96%</div>
+        <div class="metric-desc">22 su 23 tutti a febbraio 2026</div>
+      </div>
+      <div class="metric-card alert">
+        <div class="metric-tag">Consulenti coinvolte</div>
+        <div class="metric-val red">2</div>
+        <div class="metric-desc">Lucy (16) e Martina (7) · solo Meda</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-tag">Conv. rinnovi vs nuovi</div>
+        <div class="metric-val" style="color:#81c784">77%</div>
+        <div class="metric-desc">vs 30.9% nuovi — ovvio: socie già attive</div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px" class="chart-grid">
+      <div class="chart-box">
+        <div class="chart-title">Impatto sui tassi di conversione — lordo vs netto rinnovi</div>
+        <div style="position:relative;height:260px"><canvas id="rinnConvChart" role="img" aria-label="Conversione lordo vs netto rinnovi"></canvas></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6">
+          <strong style="color:var(--red)">Lucy è il caso più grave</strong>: la conv. lordo appariva 27.9%, ma scorporando i 16 rinnovi (quasi tutti convertiti) la conversione reale su nuovi lead scende a <strong style="color:#fff">15.4%</strong>. Un delta di 13 punti percentuali che cambia completamente la valutazione della sua performance.
+        </div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Distribuzione rinnovi per mese e consulente</div>
+        <div style="position:relative;height:260px"><canvas id="rinnMeseChart" role="img" aria-label="Rinnovi per mese e consulente"></canvas></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6">
+          Il picco di febbraio era <strong style="color:#fff">gonfiato dai rinnovi</strong>. Il 37% di quel mese includeva rinnovi ad alta conversione automatica. Il mese record era in realtà il mese in cui Lucy e Martina hanno "recuperato" socie in scadenza, non acquisito nuovi clienti.
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="alert-box danger">
+        <div class="alert-title">Lucy — il problema reale è nascosto dai rinnovi</div>
+        <div class="alert-body">16 rinnovi su 68 record totali significa che il <strong>24% del suo portafoglio era gestione di rinnovi</strong>, non acquisizione. Togliendo questi, la sua conversione su nuovi lead è <strong>15.4%</strong> — sotto la media del gruppo. Il suo marzo a zero non è un'eccezione: è la norma quando i rinnovi non ci sono. La pipeline di nuovi lead è strutturalmente debole.</div>
+      </div>
+      <div class="alert-box warn" style="margin-top:12px">
+        <div class="alert-title">6 rinnovi con SALES=False — anomalia da chiarire</div>
+        <div class="alert-body">Su 23 rinnovi registrati, <strong>6 hanno SALES=False</strong> nonostante la nota dica "rinnovo" o "ok rinnovo" o "HA RINNOVATO". Questo suggerisce che il campo SALES non viene compilato in modo consistente quando si tratta di rinnovi. Oppure questi sono rinnovi non andati a buon fine — ma non c'è modo di distinguerlo senza un campo dedicato. <strong>Serve un campo Tipo Operazione separato</strong> che distingua "Nuova iscrizione" da "Rinnovo" da "Upgrade" direttamente nel form, non nelle note a mano libera.</div>
+      </div>
+      <div class="alert-box info" style="margin-top:12px">
+        <div class="alert-title">Raccomandazione strutturale</div>
+        <div class="alert-body">I rinnovi sono stati rilevati <strong>solo grazie alle note testuali</strong> — un campo non strutturato. Con 83% di note non compilate, è ragionevole ipotizzare che esistano altri rinnovi non identificabili nel dataset. Aggiungere un campo select "Tipo Operazione" (Nuova iscrizione / Rinnovo / Upgrade / Recupero) renderebbe questa analisi automatica e completa. Senza questo cambio, i KPI commerciali rimangono inquinati.</div>
+      </div>
     </div>
   </div>
 </section>
@@ -888,7 +954,7 @@
     </div>
     <div class="sede-grid">
       <div class="sede-card">
-        <div class="sede-name">Camuzzago (Bellusco)</div>
+        <div class="sede-name">Camuzzago (Bellusco) <a href="https://airtable.com/appzor3eNIhEhNdu9/shr2dZ4bfdI7BWW5j" target="_blank" style="font-size:11px;font-weight:400;color:var(--yellow);text-decoration:none;margin-left:8px;letter-spacing:.04em;border-bottom:1px solid rgba(245,216,0,.3);">↗ Apri CRM</a></div>
         <div class="metric-row" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:0">
           <div class="metric-card"><div class="metric-tag">Lead</div><div class="metric-val" style="font-size:26px">541</div></div>
           <div class="metric-card highlight"><div class="metric-tag">Conversione</div><div class="metric-val yellow" style="font-size:26px">41%</div></div>
@@ -900,7 +966,7 @@
         </div>
       </div>
       <div class="sede-card" style="border-color:rgba(229,57,53,.3)">
-        <div class="sede-name" style="color:#ef9a9a">Meda (Montecarlo)</div>
+        <div class="sede-name" style="color:#ef9a9a">Meda (Montecarlo) <a href="https://airtable.com/appzor3eNIhEhNdu9/shrVPaiEEy65qzopU" target="_blank" style="font-size:11px;font-weight:400;color:#ef9a9a;text-decoration:none;margin-left:8px;letter-spacing:.04em;border-bottom:1px solid rgba(239,154,154,.3);">↗ Apri CRM</a></div>
         <div class="metric-row" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:0">
           <div class="metric-card"><div class="metric-tag">Lead</div><div class="metric-val" style="font-size:26px">454</div></div>
           <div class="metric-card" style="border-color:rgba(229,57,53,.4)"><div class="metric-tag">Conversione</div><div class="metric-val red" style="font-size:26px">22%</div></div>
@@ -1193,6 +1259,60 @@ const CHART_DEFS = {
       plugins:{legend:{display:true,position:'right',labels:{color:'#999',boxWidth:10,font:{size:10},padding:6}},
                tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}`}}}}
   },
+  rinnConvChart: {
+    type: 'bar',
+    data: {
+      labels: ['Daniela','Martina','Jessica','Sara (C)','Raffaella','Lucy','Marta (N)','Andrea (N)'],
+      datasets: [
+        {
+          label: 'Conv. lordo (con rinnovi)',
+          data: [44, 24, 31, 35, 52, 28, 63, 30],
+          backgroundColor: 'rgba(245,216,0,.35)',
+          borderColor: 'rgba(245,216,0,.7)',
+          borderWidth: 1.5,
+          borderRadius: 4,
+        },
+        {
+          label: 'Conv. netto (solo nuovi lead)',
+          data: [44, 21, 31, 35, 52, 15, 63, 30],
+          backgroundColor: ['rgba(76,175,80,.7)','rgba(229,57,53,.8)','rgba(76,175,80,.7)','rgba(76,175,80,.7)','rgba(76,175,80,.7)','rgba(229,57,53,.9)','rgba(76,175,80,.7)','rgba(76,175,80,.7)'],
+          borderRadius: 4,
+        },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: true, position: 'top', labels: { color: '#999', boxWidth: 12, font: { size: 11 }, padding: 12 } },
+        tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw}%` } }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: '#666', font: { size: 10 } } },
+        y: { max: 75, ticks: { callback: v => v + '%', color: '#666' }, grid: { color: 'rgba(255,255,255,.05)' } }
+      }
+    }
+  },
+
+  rinnMeseChart: {
+    type: 'bar',
+    data: {
+      labels: ['Gen', 'Feb', 'Mar', 'Apr'],
+      datasets: [
+        { label: 'Nuovi lead', data: [289, 321, 226, 136], backgroundColor: 'rgba(245,216,0,.75)', borderRadius: 3 },
+        { label: 'Rinnovi Lucy', data: [0, 15, 1, 0], backgroundColor: 'rgba(100,181,246,.9)', borderRadius: 3 },
+        { label: 'Rinnovi Martina', data: [0, 7, 0, 0], backgroundColor: 'rgba(229,57,53,.7)', borderRadius: 3 },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: true, position: 'top', labels: { color: '#999', boxWidth: 10, font: { size: 10 }, padding: 10 } } },
+      scales: {
+        x: { stacked: true, grid: { display: false }, ticks: { color: '#666' } },
+        y: { stacked: true, ticks: { color: '#666' }, grid: { color: 'rgba(255,255,255,.05)' } }
+      }
+    }
+  },
+
 };
 
 const chartInstances = {};
