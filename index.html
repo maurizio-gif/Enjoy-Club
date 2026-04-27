@@ -906,58 +906,6 @@
   </div>
 </section>
 
-<!-- SOURCE E MEDIUM -->
-<section>
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label">Tracciamento digitale</div>
-      <div class="section-title">Source &amp; Medium</div>
-      <div class="section-note">Il 79.6% dei lead non ha source/medium tracciato. Dato strutturalmente cieco per qualsiasi analisi marketing.</div>
-    </div>
-
-    <div class="metric-row">
-      <div class="metric-card alert">
-        <div class="metric-tag">Non tracciato</div>
-        <div class="metric-val red">79.6%</div>
-        <div class="metric-desc">792 lead senza source</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-tag">SitoWeb</div>
-        <div class="metric-val" style="color:#ff9800">195</div>
-        <div class="metric-desc">conv. 11% — unico source tracciato</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-tag">Instagram</div>
-        <div class="metric-val" style="color:var(--muted)">8</div>
-        <div class="metric-desc">conv. 25% — volume marginale</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-tag">Lead web persi</div>
-        <div class="metric-val red">~170</div>
-        <div class="metric-desc">stima lead digitali non assegnati</div>
-      </div>
-    </div>
-
-    <div class="chart-grid" style="margin-top:16px">
-      <div class="chart-box">
-        <div class="chart-title">Performance medium sito web (lead e conversioni)</div>
-        <div style="position:relative;height:260px"><canvas id="mediumChart" role="img" aria-label="Performance medium sito web"></canvas></div>
-        <div style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6">
-          <strong style="color:#fff">HeroNuotoNeonatale</strong> è il medium con la conversione più alta (22%) — la landing page specifica per il nuoto neonatale funziona. <strong style="color:#fff">Footer e Header</strong> generano volume ma convertono male (6–10%): CTA generiche, lead poco qualificati.
-        </div>
-      </div>
-      <div class="chart-box">
-        <div class="chart-title">Source per mese</div>
-        <div style="position:relative;height:260px"><canvas id="sourceMeseChart" role="img" aria-label="Source per mese"></canvas></div>
-        <div style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6">
-          Il volume del sito web decresce progressivamente (69 → 26). O il traffico cala, o il tracciamento peggiora. Il dato non tracciato rimane costante in percentuale: il problema è sistemico, non stagionale.
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
 <!-- ATTIVITÀ DI INTERESSE -->
 <section>
   <div class="container">
@@ -1012,7 +960,7 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">enjoy <span>club</span></div>
-  <div class="footer-note">Report generato il 27 aprile 2026 · Dati da Airtable CRM · 995 record analizzati · Periodo gen–apr 2026</div>
+  <div class="footer-note">Elaborato da <strong style="color:#fff">Maurizio Taruggi</strong> · 27 aprile 2026 · Dati da Airtable CRM · 995 record analizzati · Periodo gen–apr 2026<br><span style="color:#666;font-size:11px;text-transform:uppercase;letter-spacing:.08em">Documento riservato — uso interno</span></div>
 </footer>
 
 <!-- CHARTS JS -->
@@ -1148,33 +1096,6 @@ new Chart(document.getElementById('sedeMedTipoChart'),{
   options:{responsive:true,maintainAspectRatio:false,cutout:'65%',
     plugins:{legend:{display:true,position:'right',labels:{color:'#999',boxWidth:10,font:{size:10},padding:8}},
     tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}`}}}}
-});
-
-// === SOURCE & MEDIUM ===
-new Chart(document.getElementById('mediumChart'),{
-  type:'bar',
-  data:{labels:['Footer','Header','Hero\nNuotoNeo','Hero\nCamuzzago','Hero\nNuotoBaby','Hero\nAerobica'],
-    datasets:[
-      {label:'Lead',data:[87,35,32,28,12,1],backgroundColor:'rgba(245,216,0,.7)',borderRadius:4},
-      {label:'Sales',data:[9,2,7,3,0,0],backgroundColor:'rgba(76,175,80,.7)',borderRadius:4},
-    ]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:true,position:'top',labels:{color:'#999',boxWidth:10,font:{size:10},padding:10}}},
-    scales:{x:{grid:{display:false},ticks:{color:'#666',font:{size:10}}},
-            y:{ticks:{color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
-});
-
-new Chart(document.getElementById('sourceMeseChart'),{
-  type:'bar',
-  data:{labels:['Gen','Feb','Mar','Apr'],datasets:[
-    {label:'Non tracciato',data:[218,286,178,110],backgroundColor:'rgba(100,100,100,.6)',borderRadius:3},
-    {label:'SitoWeb',data:[69,56,44,26],backgroundColor:'rgba(245,216,0,.8)',borderRadius:3},
-    {label:'Instagram',data:[2,1,5,0],backgroundColor:'rgba(186,104,200,.8)',borderRadius:3},
-  ]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:true,position:'top',labels:{color:'#999',boxWidth:10,font:{size:10},padding:10}}},
-    scales:{x:{stacked:true,grid:{display:false},ticks:{color:'#666'}},
-            y:{stacked:true,ticks:{color:'#666'},grid:{color:'rgba(255,255,255,.05)'}}}}
 });
 
 // === ATTIVITÀ ===
