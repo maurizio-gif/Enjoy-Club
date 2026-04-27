@@ -26,6 +26,7 @@
     font-family: 'Helvetica Neue', Arial, sans-serif;
     font-size: 15px;
     line-height: 1.6;
+    overflow-x: hidden;
   }
 
   /* NAV */
@@ -319,6 +320,37 @@
     nav { position: relative; }
     section { page-break-inside: avoid; }
   }
+
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table.main-table { min-width: 700px; }
+
+  @media (max-width: 768px) {
+    nav { padding: 12px 16px; }
+    .nav-meta { display: none; }
+    .hero { padding: 36px 16px 32px; }
+    .hero h1 { font-size: 34px; }
+    .hero-sub { font-size: 14px; }
+    .container { padding: 0 16px; }
+    section { padding: 36px 0; }
+    .section-title { font-size: 22px; }
+    .metric-row { grid-template-columns: 1fr 1fr !important; }
+    .metric-val { font-size: 26px; }
+    .chart-grid { grid-template-columns: 1fr !important; }
+    .note-grid { grid-template-columns: 1fr !important; }
+    .sede-grid { grid-template-columns: 1fr !important; }
+    .month-grid { grid-template-columns: 1fr 1fr !important; }
+    .alert-box { padding: 14px 16px; }
+    footer { padding: 24px 16px; flex-direction: column; gap: 10px; text-align: center; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 26px; }
+    .month-grid { grid-template-columns: 1fr !important; }
+    .metric-val { font-size: 22px; }
+  }
 </style>
 </head>
 <body>
@@ -396,7 +428,7 @@
       <div class="section-note">Ordinato per tasso di conversione. Barre proporzionali a 70% (massimo osservato).</div>
     </div>
     <div class="chart-box">
-      <table class="main-table">
+      <div class="table-scroll"><table class="main-table">
         <thead>
           <tr>
             <th>#</th>
@@ -501,7 +533,7 @@
             <td><span class="flag flag-warn">Dati insufficienti</span></td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
   </div>
 </section>
@@ -847,7 +879,7 @@
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+    <div class="chart-grid" style="margin-top:16px">
       <div class="alert-box ok">
         <div class="alert-title">Referral — canale più efficiente</div>
         <div class="alert-body"><strong>59% di conversione</strong> su 58 lead. Ma Camuzzago genera 53 referral, Meda solo 5. Il word-of-mouth è quasi assente nella sede di Meda: nessun programma strutturato di "porta un amico".</div>
@@ -860,7 +892,7 @@
 
     <div style="margin-top:16px">
       <div class="section-label" style="margin-bottom:12px">Tipo richiesta per sede</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="chart-grid">
         <div class="chart-box">
           <div class="chart-title">Camuzzago — mix canali</div>
           <div style="position:relative;height:200px"><canvas id="sedeCamTipoChart" role="img" aria-label="Tipo richiesta Camuzzago"></canvas></div>
@@ -953,7 +985,7 @@
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+    <div class="chart-grid" style="margin-top:16px">
       <div class="chart-box">
         <div class="chart-title">Mix attività — Camuzzago</div>
         <div style="position:relative;height:220px"><canvas id="attCamChart" role="img" aria-label="Attività Camuzzago"></canvas></div>
@@ -964,7 +996,7 @@
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+    <div class="chart-grid" style="margin-top:16px">
       <div class="alert-box ok">
         <div class="alert-title">Gym Floor — motore del volume</div>
         <div class="alert-body"><strong>367 richieste</strong>, 39% di conversione. È il prodotto principale: attrae il maggior numero di lead e converte bene. Il calo mensile (131 → 43) segue la stagionalità normale primo trimestre.</div>
