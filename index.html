@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enjoy Club — Performance Consulenti 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --yellow: #F5D800;
+    --black: #0a0a0a;
+    --dark: #111111;
+    --card: #1a1a1a;
+    --card2: #222222;
+    --border: #2e2e2e;
+    --text: #ffffff;
+    --muted: #999999;
+    --green: #4caf50;
+    --red: #e53935;
+    --orange: #ff9800;
+  }
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--dark);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--yellow); }
+  .nav-meta { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+
+  /* HERO */
+  .hero {
+    background: var(--dark);
+    padding: 64px 48px 56px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--yellow);
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.0;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--yellow); }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.5;
+  }
+
+  /* LAYOUT */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+  .section-header { margin-bottom: 32px; }
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--yellow);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 28px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+  }
+  .section-note { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+  /* METRIC CARDS */
+  .metric-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .metric-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+  }
+  .metric-card.highlight { border-color: var(--yellow); }
+  .metric-card.alert { border-color: var(--red); }
+  .metric-tag {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .metric-val {
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .metric-val.yellow { color: var(--yellow); }
+  .metric-val.red { color: var(--red); }
+  .metric-val.green { color: var(--green); }
+  .metric-desc { font-size: 12px; color: var(--muted); }
+
+  /* CHART AREA */
+  .chart-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+  }
+  .chart-box + .chart-box { margin-top: 16px; }
+  .chart-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* CONSULENTE TABLE */
+  table.main-table { width: 100%; border-collapse: collapse; }
+  table.main-table th {
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  table.main-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    vertical-align: middle;
+  }
+  table.main-table tr:last-child td { border-bottom: none; }
+  table.main-table tr:hover td { background: rgba(255,255,255,.02); }
+  .name-cell { font-weight: 700; font-size: 15px; }
+  .dept-pill {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-left: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .pill-nuoto { background: rgba(76,175,80,.15); color: #81c784; }
+  .pill-fitness { background: rgba(245,216,0,.1); color: #F5D800; }
+  .bar-wrap { width: 80px; height: 6px; background: #333; border-radius: 3px; display: inline-block; }
+  .bar-fill { height: 6px; border-radius: 3px; display: block; }
+  .conv-num { font-weight: 700; font-size: 15px; }
+  .flag {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    white-space: nowrap;
+  }
+  .flag-ok { background: rgba(76,175,80,.15); color: #81c784; }
+  .flag-warn { background: rgba(255,152,0,.15); color: #ffb74d; }
+  .flag-danger { background: rgba(229,57,53,.15); color: #ef9a9a; }
+  .flag-info { background: rgba(245,216,0,.1); color: #F5D800; }
+
+  /* MONTHLY SECTION */
+  .month-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+  .month-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .month-header {
+    background: var(--card2);
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .month-name {
+    font-size: 18px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -.3px;
+  }
+  .month-name span { color: var(--yellow); }
+  .month-body { padding: 14px 16px; }
+  .month-kpi {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .month-kpi-label { font-size: 11px; color: var(--muted); }
+  .month-kpi-val { font-size: 16px; font-weight: 700; }
+  .month-sep { height: 1px; background: var(--border); margin: 10px 0; }
+  .month-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 12px;
+  }
+  .month-bar-name { width: 80px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .month-bar-track { flex: 1; height: 5px; background: #2a2a2a; border-radius: 3px; }
+  .month-bar-fill { height: 5px; border-radius: 3px; background: var(--yellow); }
+  .month-bar-val { width: 34px; text-align: right; color: var(--text); }
+
+  /* NOTE ANALYSIS */
+  .note-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .note-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+  }
+  .note-card-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--yellow);
+    margin-bottom: 14px;
+  }
+  .note-item {
+    border-left: 2px solid var(--border);
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .note-item.warn { border-color: var(--orange); }
+  .note-item.danger { border-color: var(--red); }
+  .note-item.ok { border-color: var(--green); }
+  .note-item .note-header { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .note-item .note-text { color: #ccc; }
+
+  /* ALERT BOXES */
+  .alert-box {
+    border: 1px solid;
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+  .alert-box.danger { border-color: rgba(229,57,53,.4); background: rgba(229,57,53,.05); }
+  .alert-box.warn { border-color: rgba(255,152,0,.4); background: rgba(255,152,0,.05); }
+  .alert-box.ok { border-color: rgba(76,175,80,.4); background: rgba(76,175,80,.05); }
+  .alert-box.info { border-color: rgba(245,216,0,.3); background: rgba(245,216,0,.04); }
+  .alert-title { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .alert-box.danger .alert-title { color: #ef9a9a; }
+  .alert-box.warn .alert-title { color: #ffb74d; }
+  .alert-box.ok .alert-title { color: #81c784; }
+  .alert-box.info .alert-title { color: var(--yellow); }
+  .alert-body { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .alert-body strong { color: #fff; }
+
+  /* SEDE */
+  .sede-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .sede-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+  }
+  .sede-name {
+    font-size: 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    color: var(--yellow);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo { font-size: 18px; font-weight: 900; }
+  .footer-logo span { color: var(--yellow); }
+  .footer-note { font-size: 12px; color: var(--muted); }
+
+  /* TREND ARROWS */
+  .arrow-up { color: #81c784; }
+  .arrow-down { color: #ef9a9a; }
+  .arrow-flat { color: #ffb74d; }
+
+  @media print {
+    nav { position: relative; }
+    section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">enjoy <span>club</span></div>
+  <div class="nav-meta">Report performance consulenti &nbsp;|&nbsp; Gennaio – Aprile 2026</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-label">Analisi CRM · gen–apr 2026</div>
+    <h1>Performance<br><span>Consulenti</span></h1>
+    <p class="hero-sub">995 lead elaborati · 324 conversioni · 9 consulenti attive · 2 sedi — Camuzzago e Meda</p>
+  </div>
+</div>
+
+<!-- KPI OVERVIEW -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Panoramica</div>
+      <div class="section-title">I numeri del periodo</div>
+    </div>
+    <div class="metric-row">
+      <div class="metric-card">
+        <div class="metric-tag">Lead totali</div>
+        <div class="metric-val yellow">995</div>
+        <div class="metric-desc">gen–apr 2026</div>
+      </div>
+      <div class="metric-card highlight">
+        <div class="metric-tag">Conversioni (SALES)</div>
+        <div class="metric-val yellow">324</div>
+        <div class="metric-desc">tasso medio 32.6%</div>
+      </div>
+      <div class="metric-card alert">
+        <div class="metric-tag">Non assegnati</div>
+        <div class="metric-val red">135</div>
+        <div class="metric-desc">13.6% del totale · conv. 3.7%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-tag">Note compilate</div>
+        <div class="metric-val" style="color:#ff9800">17%</div>
+        <div class="metric-desc">83% dei lead senza note</div>
+      </div>
+    </div>
+    <div class="metric-row" style="grid-template-columns: repeat(3,1fr)">
+      <div class="metric-card">
+        <div class="metric-tag">Sede Camuzzago</div>
+        <div class="metric-val green">41%</div>
+        <div class="metric-desc">541 lead · 224 conversioni</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-tag">Sede Meda</div>
+        <div class="metric-val" style="color:#ff9800">22%</div>
+        <div class="metric-desc">454 lead · 100 conversioni · 95 non assegnati</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-tag">Campo GESTITO "NO"</div>
+        <div class="metric-val red">0</div>
+        <div class="metric-desc">Mai usato — dato non attendibile</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULENTI TABLE -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Ranking consulenti</div>
+      <div class="section-title">Dettaglio per risorsa</div>
+      <div class="section-note">Ordinato per tasso di conversione. Barre proporzionali a 70% (massimo osservato).</div>
+    </div>
+    <div class="chart-box">
+      <table class="main-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Consulente</th>
+            <th>Lead</th>
+            <th>Gestiti %</th>
+            <th>Sales</th>
+            <th>Conv. %</th>
+            <th>Note %</th>
+            <th>Segnale</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--muted)">1</td>
+            <td><span class="name-cell">Marta</span><span class="dept-pill pill-nuoto">Nuoto</span></td>
+            <td>75</td>
+            <td>98.7%</td>
+            <td>47 &nbsp;<div class="bar-wrap"><span class="bar-fill" style="background:var(--green);width:90%"></span></div></td>
+            <td><span class="conv-num" style="color:var(--green)">62.7%</span></td>
+            <td style="color:var(--green)">38.7%</td>
+            <td><span class="flag flag-ok">Top performer</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted)">2</td>
+            <td><span class="name-cell">Raffaella</span><span class="dept-pill pill-fitness">Fitness</span></td>
+            <td>90</td>
+            <td>98.9%</td>
+            <td>47 &nbsp;<div class="bar-wrap"><span class="bar-fill" style="background:var(--green);width:75%"></span></div></td>
+            <td><span class="conv-num" style="color:var(--green)">52.2%</span></td>
+            <td style="color:var(--muted)">10.0%</td>
+            <td><span class="flag flag-ok">Stabile</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted)">3</td>
+            <td><span class="name-cell">Daniela</span><span class="dept-pill pill-fitness">Fitness</span></td>
+            <td>174</td>
+            <td>96.0%</td>
+            <td>76 &nbsp;<div class="bar-wrap"><span class="bar-fill" style="background:var(--yellow);width:62%"></span></div></td>
+            <td><span class="conv-num" style="color:var(--yellow)">43.7%</span></td>
+            <td style="color:var(--muted)">3.4%</td>
+            <td><span class="flag flag-info">Portafoglio ex-soci</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted)">4</td>
+            <td><span class="name-cell">Sara</span><span class="dept-pill pill-fitness">Camuzzago</span></td>
+            <td>98</td>
+            <td>94.9%</td>
+            <td>34 &nbsp;<div class="bar-wrap"><span class="bar-fill" style="background:var(--yellow);width:50%"></span></div></td>
+            <td><span class="conv-num" style="color:var(--yellow)">34.7%</span></td>
+            <td style="color:var(--muted)">1.0%</td>
+            <td><span class="flag flag-ok">In crescita ↑</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted)">5</td>
+            <td><span class="name-cell">Jessica</span><span class="dept-pill pill-fitness">Fitness</span></td>
+            <td>116</td>
+            <td>69.0%</td>
+            <td>36 &nbsp;<div class="bar-wrap"><span class="bar-fill" style="background:var(--yellow);width:44%"></span></div></td>
+            <td><span class="conv-num" style="color:var(--yellow)">31.0%</span></td>
+            <td style="color:var(--muted)">0.9%</td>
+            <td><span class="flag flag-danger">Assente aprile</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted)">6</td>
+            <td><span class="name-cell">Andrea</span><span class="dept-pill pill-nuoto">Nuoto</span></td>
+            <td>64</td>
+            <td>92.2%</td>
+            <td>19 &nbsp;<div class="bar-wrap"><span class="bar-fill" style="background:#ff9800;width:42%"></span></div></td>
+            <td><span class="conv-num" style="color:#ff9800">29.7%</span></td>
+            <td style="color:var(--green)">65.6%</td>
+            <td><span class="flag flag-warn">Trend -18% ↓</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted)">7</td>
+            <td><span class="name-cell">Lucy</span><span class="dept-pill pill-fitness">Fitness</span></td>
+            <td>68</td>
+            <td>88.2%</td>
+            <td>19 &nbsp;<div class="bar-wrap"><span class="bar-fill" style="background:#ff9800;width:40%"></span></div></td>
+            <td><span class="conv-num" style="color:#ff9800">27.9%</span></td>
+            <td style="color:var(--green)">36.8%</td>
+            <td><span class="flag flag-warn">Marzo a zero</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted)">8</td>
+            <td><span class="name-cell">Martina</span><span class="dept-pill pill-fitness">Fitness</span></td>
+            <td>158</td>
+            <td>78.5%</td>
+            <td>38 &nbsp;<div class="bar-wrap"><span class="bar-fill" style="background:var(--red);width:35%"></span></div></td>
+            <td><span class="conv-num" style="color:var(--red)">24.1%</span></td>
+            <td style="color:var(--muted)">5.7%</td>
+            <td><span class="flag flag-danger">Calo critico</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--muted)">9</td>
+            <td><span class="name-cell">Sara</span><span class="dept-pill pill-fitness">Meda</span></td>
+            <td>17</td>
+            <td>94.1%</td>
+            <td>3 &nbsp;<div class="bar-wrap"><span class="bar-fill" style="background:var(--red);width:25%"></span></div></td>
+            <td><span class="conv-num" style="color:var(--red)">17.6%</span></td>
+            <td style="color:var(--red)">0%</td>
+            <td><span class="flag flag-warn">Dati insufficienti</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CHARTS -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Andamento mensile</div>
+      <div class="section-title">Trend conversioni gen–apr</div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-box">
+        <div class="chart-title">Fitness — tasso conversione mensile (%)</div>
+        <div style="position:relative;height:280px"><canvas id="fitChart" role="img" aria-label="Trend mensile conversioni consulenti fitness"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Nuoto — tasso conversione mensile (%)</div>
+        <div style="position:relative;height:280px"><canvas id="nuotoChart" role="img" aria-label="Trend mensile conversioni consulenti nuoto"></canvas></div>
+      </div>
+    </div>
+    <div style="margin-top:16px">
+      <div class="chart-box">
+        <div class="chart-title">Volume lead mensile per consulente</div>
+        <div style="position:relative;height:240px"><canvas id="volumeChart" role="img" aria-label="Volume lead mensile per consulente"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENSILE DETAIL -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Breakdown mensile</div>
+      <div class="section-title">Mese per mese</div>
+    </div>
+    <div class="month-grid">
+
+      <!-- GENNAIO -->
+      <div class="month-card">
+        <div class="month-header">
+          <div class="month-name"><span>Gen</span>naio 2026</div>
+        </div>
+        <div class="month-body">
+          <div class="month-kpi"><span class="month-kpi-label">Lead</span><span class="month-kpi-val">289</span></div>
+          <div class="month-kpi"><span class="month-kpi-label">Conversioni</span><span class="month-kpi-val" style="color:#ff9800">81 · 28%</span></div>
+          <div class="month-kpi"><span class="month-kpi-label">Non assegnati</span><span class="month-kpi-val" style="color:var(--red)">83</span></div>
+          <div class="month-kpi"><span class="month-kpi-label">Con note</span><span class="month-kpi-val">25 · 9%</span></div>
+          <div class="month-sep"></div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em">Conv % per consulente</div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Raffaella">Raffaella</div><div class="month-bar-track"><div class="month-bar-fill" style="width:100%;background:#81c784"></div></div><div class="month-bar-val" style="color:#81c784">72%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Marta">Marta (N)</div><div class="month-bar-track"><div class="month-bar-fill" style="width:100%;background:#81c784"></div></div><div class="month-bar-val" style="color:#81c784">80%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Daniela">Daniela</div><div class="month-bar-track"><div class="month-bar-fill" style="width:72%"></div></div><div class="month-bar-val">52%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Andrea">Andrea (N)</div><div class="month-bar-track"><div class="month-bar-fill" style="width:49%"></div></div><div class="month-bar-val">35%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Martina">Martina</div><div class="month-bar-track"><div class="month-bar-fill" style="width:49%"></div></div><div class="month-bar-val">35%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Jessica">Jessica</div><div class="month-bar-track"><div class="month-bar-fill" style="width:39%"></div></div><div class="month-bar-val">28%</div></div>
+          <div class="month-sep"></div>
+          <div style="font-size:12px;color:#ff9800">⚠ 83 lead senza consulente (29% del mese)</div>
+        </div>
+      </div>
+
+      <!-- FEBBRAIO -->
+      <div class="month-card">
+        <div class="month-header">
+          <div class="month-name"><span>Feb</span>braio 2026</div>
+        </div>
+        <div class="month-body">
+          <div class="month-kpi"><span class="month-kpi-label">Lead</span><span class="month-kpi-val">343</span></div>
+          <div class="month-kpi"><span class="month-kpi-label">Conversioni</span><span class="month-kpi-val" style="color:#81c784">127 · 37%</span></div>
+          <div class="month-kpi"><span class="month-kpi-label">Non assegnati</span><span class="month-kpi-val" style="color:#81c784">4</span></div>
+          <div class="month-kpi"><span class="month-kpi-label">Con note</span><span class="month-kpi-val">65 · 19%</span></div>
+          <div class="month-sep"></div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em">Conv % per consulente</div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Raffaella">Raffaella</div><div class="month-bar-track"><div class="month-bar-fill" style="width:67%;background:#81c784"></div></div><div class="month-bar-val" style="color:#81c784">47%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Marta">Marta (N)</div><div class="month-bar-track"><div class="month-bar-fill" style="width:79%;background:#81c784"></div></div><div class="month-bar-val" style="color:#81c784">55%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Lucy">Lucy</div><div class="month-bar-track"><div class="month-bar-fill" style="width:64%"></div></div><div class="month-bar-val">45%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Jessica">Jessica</div><div class="month-bar-track"><div class="month-bar-fill" style="width:53%"></div></div><div class="month-bar-val">37%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Martina">Martina</div><div class="month-bar-track"><div class="month-bar-fill" style="width:44%"></div></div><div class="month-bar-val">31%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Andrea">Andrea (N)</div><div class="month-bar-track"><div class="month-bar-fill" style="width:44%"></div></div><div class="month-bar-val">31%</div></div>
+          <div class="month-sep"></div>
+          <div style="font-size:12px;color:var(--yellow)">★ Mese record: 127 conversioni. Ma Lucy e Martina trainati da rinnovi (note: "rinnovo" x15).</div>
+        </div>
+      </div>
+
+      <!-- MARZO -->
+      <div class="month-card">
+        <div class="month-header">
+          <div class="month-name"><span>Mar</span>zo 2026</div>
+        </div>
+        <div class="month-body">
+          <div class="month-kpi"><span class="month-kpi-label">Lead</span><span class="month-kpi-val">227</span></div>
+          <div class="month-kpi"><span class="month-kpi-label">Conversioni</span><span class="month-kpi-val" style="color:#ff9800">62 · 27%</span></div>
+          <div class="month-kpi"><span class="month-kpi-label">Non assegnati</span><span class="month-kpi-val" style="color:#ff9800">27</span></div>
+          <div class="month-kpi"><span class="month-kpi-label">Con note</span><span class="month-kpi-val">24 · 11%</span></div>
+          <div class="month-sep"></div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em">Conv % per consulente</div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Marta">Marta (N)</div><div class="month-bar-track"><div class="month-bar-fill" style="width:81%;background:#81c784"></div></div><div class="month-bar-val" style="color:#81c784">57%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Sara C">Sara (C)</div><div class="month-bar-track"><div class="month-bar-fill" style="width:67%;background:#81c784"></div></div><div class="month-bar-val" style="color:#81c784">47%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Daniela">Daniela</div><div class="month-bar-track"><div class="month-bar-fill" style="width:63%"></div></div><div class="month-bar-val">44%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Raffaella">Raffaella</div><div class="month-bar-track"><div class="month-bar-fill" style="width:63%"></div></div><div class="month-bar-val">44%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Jessica">Jessica</div><div class="month-bar-track"><div class="month-bar-fill" style="width:36%"></div></div><div class="month-bar-val">25%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Lucy">Lucy</div><div class="month-bar-track"><div class="month-bar-fill" style="width:0%;background:var(--red)"></div></div><div class="month-bar-val" style="color:var(--red)">0%</div></div>
+          <div class="month-sep"></div>
+          <div style="font-size:12px;color:var(--red)">✕ Martina crolla all'8%. Lucy a zero. Jessica ultima presenza.</div>
+        </div>
+      </div>
+
+      <!-- APRILE -->
+      <div class="month-card">
+        <div class="month-header">
+          <div class="month-name"><span>Apr</span>ile 2026</div>
+        </div>
+        <div class="month-body">
+          <div class="month-kpi"><span class="month-kpi-label">Lead</span><span class="month-kpi-val">136</span></div>
+          <div class="month-kpi"><span class="month-kpi-label">Conversioni</span><span class="month-kpi-val" style="color:#81c784">54 · 40%</span></div>
+          <div class="month-kpi"><span class="month-kpi-label">Non assegnati</span><span class="month-kpi-val" style="color:#ff9800">21</span></div>
+          <div class="month-kpi"><span class="month-kpi-label">Con note</span><span class="month-kpi-val">12 · 9%</span></div>
+          <div class="month-sep"></div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em">Conv % per consulente</div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Marta">Marta (N)</div><div class="month-bar-track"><div class="month-bar-fill" style="width:100%;background:#81c784"></div></div><div class="month-bar-val" style="color:#81c784">73%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Sara C">Sara (C)</div><div class="month-bar-track"><div class="month-bar-fill" style="width:75%;background:#81c784"></div></div><div class="month-bar-val" style="color:#81c784">55%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Raffaella">Raffaella</div><div class="month-bar-track"><div class="month-bar-fill" style="width:69%;background:#81c784"></div></div><div class="month-bar-val" style="color:#81c784">50%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Daniela">Daniela</div><div class="month-bar-track"><div class="month-bar-fill" style="width:67%"></div></div><div class="month-bar-val">48%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Lucy">Lucy</div><div class="month-bar-track"><div class="month-bar-fill" style="width:45%"></div></div><div class="month-bar-val">33%</div></div>
+          <div class="month-bar-row"><div class="month-bar-name" title="Martina">Martina</div><div class="month-bar-track"><div class="month-bar-fill" style="width:20%;background:var(--red)"></div></div><div class="month-bar-val" style="color:var(--red)">14%</div></div>
+          <div class="month-sep"></div>
+          <div style="font-size:12px;color:var(--yellow)">↑ Tasso mensile migliorato: Jessica assente, sale il peso di Marta e Raffaella.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTE ANALYSIS -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Analisi qualitativa</div>
+      <div class="section-title">Cosa dicono le note</div>
+      <div class="section-note">126 note totali analizzate su 995 lead. Rivela comportamenti e pattern nascosti.</div>
+    </div>
+
+    <div class="note-grid">
+      <div class="note-card">
+        <div class="note-card-title">Andrea (Nuoto) — Qualità alta, conversione in calo</div>
+        <div class="note-item ok">
+          <div class="note-header">Pattern: tracciamento età e preferenze orario</div>
+          <div class="note-text">"2 anni — solo sabato mattina" / "Giorgia 3 anni e Beatrice 6, interessati weekend" / "Fascia 12-24 mesi, si può iscrivere da marzo"</div>
+        </div>
+        <div class="note-item warn">
+          <div class="note-header">Aprile: tutto spostato su WhatsApp</div>
+          <div class="note-text">6 note su 6 dicono "mandato whatsapp con info" — il follow-up si sposta fuori CRM, non monitorabile.</div>
+        </div>
+        <div class="note-item danger">
+          <div class="note-header">Gen–Feb: segnali di saturazione</div>
+          <div class="note-text">"posti finiti" / "16 mesi — solo week, iscritto a Concire" — il problema è la capienza, non la consulente.</div>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <div class="note-card-title">Marta (Nuoto) — Best practice di tutto il gruppo</div>
+        <div class="note-item ok">
+          <div class="note-header">Gestione proattiva estivo (mar–apr)</div>
+          <div class="note-text">"Dato tutte info per secondo periodo e estivo" / "Proposto corso estivo" — anticipa il ciclo, non aspetta.</div>
+        </div>
+        <div class="note-item ok">
+          <div class="note-header">Follow-up con esito documentato</div>
+          <div class="note-text">"DATO INFO ESTIVO NEO VALUTA" / "MAI RISPOSTO" — registra anche i non-risposti. Unica a farlo.</div>
+        </div>
+        <div class="note-item ok">
+          <div class="note-header">Cross-selling</div>
+          <div class="note-text">"Mandata mail per info ginnastica, dato contatti di Davide" — gestisce il lead oltre il suo perimetro.</div>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <div class="note-card-title">Lucy — Febbraio gonfiato da rinnovi</div>
+        <div class="note-item danger">
+          <div class="note-header">17 note su 33 lead a febbraio = "rinnovo"</div>
+          <div class="note-text">"rinnovo" / "RINNOVO" / "ok rinnovo" / "fatto rinnovo" — il 45% di febbraio non è acquisizione, è gestione di socie esistenti.</div>
+        </div>
+        <div class="note-item warn">
+          <div class="note-header">Marzo: 0 conversioni su 21 lead</div>
+          <div class="note-text">Senza il "cuscinetto" dei rinnovi, le performance crollano. Segnale che la pipeline di nuovi lead è debole.</div>
+        </div>
+        <div class="note-item ok">
+          <div class="note-header">Aprile: recupero</div>
+          <div class="note-text">"Fatto vip break sconto 50% staff — ok Manuele" / "HA RINNOVATO + sospendibilità" — autonomia commerciale positiva.</div>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <div class="note-card-title">Martina — Il calo nasconde un problema strutturale</div>
+        <div class="note-item danger">
+          <div class="note-header">Febbraio: 7 note = "rinnovo"</div>
+          <div class="note-text">Stesso pattern di Lucy. Il 31% di febbraio è in parte rinnovi, non vendita netta. Marzo rivela la realtà: 8%.</div>
+        </div>
+        <div class="note-item danger">
+          <div class="note-header">Marzo–Aprile: zero note su 60 lead</div>
+          <div class="note-text">Nessuna traccia di attività, nessun follow-up documentato. Non è un problema di tecnica: è disengagement.</div>
+        </div>
+        <div class="note-item warn">
+          <div class="note-header">34 lead su 158 non marcati come gestiti</div>
+          <div class="note-text">Il 21.5% del portafoglio è in stato ignoto. Secondo tasso di "non compilato" dopo Jessica.</div>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <div class="note-card-title">Daniela — Volume alto, qualità tracciamento bassa</div>
+        <div class="note-item warn">
+          <div class="note-header">Note generiche, non operative</div>
+          <div class="note-text">"SITO PERSONAL" / "FITNESS" / "WAL IN" — sono tag, non note. Non raccontano nulla sull'interazione.</div>
+        </div>
+        <div class="note-item ok">
+          <div class="note-header">Conversione stabile nonostante la scarsa documentazione</div>
+          <div class="note-text">43.7% costante. Ma con 174 lead e 96% ex-soci nel portafoglio, il terreno è favorevole: la vera sfida è coltivarlo.</div>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <div class="note-card-title">Raffaella — Segnali di gestione avanzata</div>
+        <div class="note-item ok">
+          <div class="note-header">Documenta gli insuccessi</div>
+          <div class="note-text">"MAI RISPOSTO AL TELEFONO E VIA MAIL" — è l'unica oltre a Marta che registra i tentativi falliti.</div>
+        </div>
+        <div class="note-item ok">
+          <div class="note-header">Gestione appuntamenti</div>
+          <div class="note-text">"APP 23-2 ORE 11.00" — integra il CRM con la pianificazione. Comportamento da manuale.</div>
+        </div>
+        <div class="note-item warn">
+          <div class="note-header">Solo 10% di note sul totale</div>
+          <div class="note-text">Pur avendo buone pratiche, non le applica sistematicamente. Potenziale non espresso sul volume.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALERTS / INSIGHTS -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Interventi prioritari</div>
+      <div class="section-title">Cosa fare adesso</div>
+    </div>
+
+    <div class="alert-box danger">
+      <div class="alert-title">Martina — Conversazione urgente richiesta</div>
+      <div class="alert-body">Da 35% a 8% in due mesi, con recupero parziale al 14% ad aprile. <strong>34 lead non gestiti</strong>, zero note da marzo. Non è un problema di competenza: i numeri di gennaio esistono. È probabile disengagement o problema personale. Un colloquio diretto prima della fine di aprile è necessario — non un feedback generico, ma una conversazione aperta sullo stato.</div>
+    </div>
+
+    <div class="alert-box danger">
+      <div class="alert-title">135 lead non assegnati — perdita diretta di fatturato</div>
+      <div class="alert-body">A <strong>3.7% di conversione</strong> contro il 35% medio delle assegnate, questi lead valgono circa <strong>30 conversioni mancate</strong> da inizio anno. Il problema è strutturale, non casuale: gennaio ha avuto 83 non assegnati (28% del mese), Meda ha quasi il doppio di Camuzzago. Serve un processo di assegnazione automatica entro 24h dall'arrivo del lead, con escalation se non lavorato.</div>
+    </div>
+
+    <div class="alert-box warn">
+      <div class="alert-title">Lucy e Martina — Performance febbraio non reale</div>
+      <div class="alert-body">Le note rivelano che il picco di febbraio (Lucy 45%, Martina 31%) è in gran parte sostenuto da <strong>rinnovi di socie esistenti</strong>, non da acquisizione netta. Questo gonfia i KPI mensili e nasconde la fragilità nella gestione dei nuovi lead. Se si vuole misurare la vera performance commerciale, <strong>i rinnovi vanno separati dalle nuove iscrizioni</strong> nel campo Tipo Richiesta o aggiungendo un campo dedicato.</div>
+    </div>
+
+    <div class="alert-box warn">
+      <div class="alert-title">Jessica — Situazione da chiarire</div>
+      <div class="alert-body">Zero lead assegnati ad aprile. L'ultima nota (febbraio) riporta "candidatura" — potrebbe indicare che stava gestendo una richiesta di lavoro, il che è anomalo. <strong>Serve capire se è ancora operativa</strong> e quale copertura è stata prevista per i suoi lead di aprile.</div>
+    </div>
+
+    <div class="alert-box warn">
+      <div class="alert-title">Andrea (Nuoto) — Capienza e canale WhatsApp</div>
+      <div class="alert-body">Il calo di conversione (35%→17%) è spiegato in parte dalle note: i corsi sono pieni ("posti finiti", "iscritto a Concire"). Il problema non è commerciale, è operativo. Ad aprile ha spostato tutto il follow-up su WhatsApp — tracciabilità zero nel CRM. <strong>Serve decidere: o WhatsApp diventa fonte ufficiale (integrazione) o si riportano gli esiti nel CRM.</strong></div>
+    </div>
+
+    <div class="alert-box ok">
+      <div class="alert-title">Marta (Nuoto) — Replicare il modello</div>
+      <div class="alert-body">È l'unica con <strong>note operative sistematiche</strong>, tracciamento degli insuccessi ("MAI RISPOSTO"), gestione proattiva dell'estivo e cross-selling verso altri reparti. Il suo comportamento è la best practice del gruppo. Vale la pena strutturare una sessione di training dove condivide il suo approccio alle altre consulenti.</div>
+    </div>
+
+    <div class="alert-box info">
+      <div class="alert-title">Campo GESTITO — Dati non attendibili</div>
+      <div class="alert-body">Il campo "NO" non è mai stato usato: 995 record, solo "SI" o vuoto. Questo rende impossibile distinguere tra un lead <strong>attivamente scartato</strong> e uno <strong>dimenticato</strong>. Il dato "non compilato" va trattato come "non lavorato" fino a prova contraria. Si consiglia di aggiungere opzioni: "Non raggiunto", "Non interessato", "In attesa" — e rendere la compilazione obbligatoria prima della chiusura del lead.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEDE ANALYSIS -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Analisi per sede</div>
+      <div class="section-title">Camuzzago vs Meda</div>
+    </div>
+    <div class="sede-grid">
+      <div class="sede-card">
+        <div class="sede-name">Camuzzago (Bellusco)</div>
+        <div class="metric-row" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:0">
+          <div class="metric-card"><div class="metric-tag">Lead</div><div class="metric-val" style="font-size:26px">541</div></div>
+          <div class="metric-card highlight"><div class="metric-tag">Conversione</div><div class="metric-val yellow" style="font-size:26px">41%</div></div>
+          <div class="metric-card"><div class="metric-tag">Non assegnati</div><div class="metric-val" style="font-size:26px;color:#ff9800">40</div></div>
+          <div class="metric-card"><div class="metric-tag">Consulenti</div><div class="metric-val" style="font-size:26px">6</div></div>
+        </div>
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);line-height:1.6">
+          Sede con il processo più solido. Il volume di non-assegnati è contenuto (7.4%) e le consulenti principali — Raffaella, Daniela, Sara — hanno performance costanti. Il vero motore è il mix nuoto (Marta, Andrea) che alza la media complessiva.
+        </div>
+      </div>
+      <div class="sede-card" style="border-color:rgba(229,57,53,.3)">
+        <div class="sede-name" style="color:#ef9a9a">Meda (Montecarlo)</div>
+        <div class="metric-row" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:0">
+          <div class="metric-card"><div class="metric-tag">Lead</div><div class="metric-val" style="font-size:26px">454</div></div>
+          <div class="metric-card" style="border-color:rgba(229,57,53,.4)"><div class="metric-tag">Conversione</div><div class="metric-val red" style="font-size:26px">22%</div></div>
+          <div class="metric-card" style="border-color:rgba(229,57,53,.4)"><div class="metric-tag">Non assegnati</div><div class="metric-val red" style="font-size:26px">95</div></div>
+          <div class="metric-card"><div class="metric-tag">Delta vs CAM</div><div class="metric-val red" style="font-size:26px">-19%</div></div>
+        </div>
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);line-height:1.6">
+          Il gap di 19 punti percentuali rispetto a Camuzzago non si spiega solo con le consulenti. I 95 lead non assegnati (21% del totale Meda) sono il problema principale. Se assegnati e lavorati alla media, porterebbero circa 25 conversioni aggiuntive. Il problema è organizzativo, non commerciale.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">enjoy <span>club</span></div>
+  <div class="footer-note">Report generato il 27 aprile 2026 · Dati da Airtable CRM · 995 record analizzati · Periodo gen–apr 2026</div>
+</footer>
+
+<!-- CHARTS JS -->
+<script>
+const mesi = ['Gen','Feb','Mar','Apr'];
+
+new Chart(document.getElementById('fitChart'), {
+  type: 'line',
+  data: {
+    labels: mesi,
+    datasets: [
+      { label: 'Daniela', data: [52,39,44,48], borderColor: '#F5D800', borderWidth: 2, tension: .3, pointRadius: 4, backgroundColor: 'transparent', spanGaps: true },
+      { label: 'Raffaella', data: [72,47,44,50], borderColor: '#81c784', borderWidth: 2, tension: .3, pointRadius: 4, backgroundColor: 'transparent', spanGaps: true },
+      { label: 'Martina', data: [35,31,8,14], borderColor: '#e53935', borderWidth: 2.5, tension: .3, pointRadius: 4, backgroundColor: 'transparent', spanGaps: true },
+      { label: 'Lucy', data: [25,45,0,33], borderColor: '#64b5f6', borderWidth: 2, tension: .3, pointRadius: 4, backgroundColor: 'transparent', spanGaps: false },
+      { label: 'Sara (C)', data: [26,30,47,55], borderColor: '#ba68c8', borderWidth: 2, tension: .3, pointRadius: 4, backgroundColor: 'transparent', spanGaps: true },
+      { label: 'Jessica', data: [28,37,25,null], borderColor: '#ff9800', borderWidth: 2, tension: .3, pointRadius: 4, backgroundColor: 'transparent', spanGaps: false, borderDash: [4,4] },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: true, position: 'top', labels: { color: '#999', boxWidth: 12, font: { size: 11 }, padding: 12 } },
+      tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw}%` } }
+    },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,.05)' }, ticks: { color: '#666' } },
+      y: { min: 0, max: 80, ticks: { callback: v => v + '%', color: '#666' }, grid: { color: 'rgba(255,255,255,.05)' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('nuotoChart'), {
+  type: 'line',
+  data: {
+    labels: mesi,
+    datasets: [
+      { label: 'Marta', data: [80,55,57,73], borderColor: '#81c784', borderWidth: 2.5, tension: .3, pointRadius: 5, backgroundColor: 'transparent' },
+      { label: 'Andrea', data: [35,31,22,17], borderColor: '#e53935', borderWidth: 2, tension: .3, pointRadius: 4, backgroundColor: 'transparent' },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: true, position: 'top', labels: { color: '#999', boxWidth: 12, font: { size: 11 }, padding: 12 } },
+      tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw}%` } }
+    },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,.05)' }, ticks: { color: '#666' } },
+      y: { min: 0, max: 90, ticks: { callback: v => v + '%', color: '#666' }, grid: { color: 'rgba(255,255,255,.05)' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('volumeChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Daniela','Martina','Jessica','Sara (C)','Raffaella','Lucy','Marta (N)','Andrea (N)','Non Ass.'],
+    datasets: [
+      { label: 'Gen', data: [27,40,39,27,18,8,10,23,83], backgroundColor: 'rgba(245,216,0,.9)' },
+      { label: 'Feb', data: [75,58,49,43,30,33,22,26,4], backgroundColor: 'rgba(129,194,132,.9)' },
+      { label: 'Mar', data: [43,38,28,17,16,21,28,9,27], backgroundColor: 'rgba(100,181,246,.9)' },
+      { label: 'Apr', data: [29,22,0,11,26,6,15,6,21], backgroundColor: 'rgba(186,104,200,.9)' },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: true, position: 'top', labels: { color: '#999', boxWidth: 12, font: { size: 11 }, padding: 10 } }
+    },
+    scales: {
+      x: { stacked: true, grid: { display: false }, ticks: { color: '#666', font: { size: 10 } } },
+      y: { stacked: true, ticks: { color: '#666' }, grid: { color: 'rgba(255,255,255,.05)' } }
+    }
+  }
+});
+</script>
+</body>
+</html>
