@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enjoy Club — Analisi Scadenti & Progetto Airtable</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --yellow: #F5D800;
+    --black: #0a0a0a;
+    --dark: #111111;
+    --card: #1a1a1a;
+    --card2: #222222;
+    --border: #2e2e2e;
+    --text: #ffffff;
+    --muted: #999999;
+    --green: #4caf50;
+    --red: #e53935;
+    --orange: #ff9800;
+    --blue: #2196F3;
+    --purple: #9c27b0;
+  }
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--dark);
+    border-bottom: 2px solid var(--yellow);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo { font-size: 22px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+  .logo span { color: var(--yellow); }
+  .badge { background: var(--yellow); color: var(--black); font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #111 0%, #1a1500 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 50px;
+  }
+  .hero h1 { font-size: 38px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; line-height: 1.2; }
+  .hero h1 span { color: var(--yellow); }
+  .hero p { color: var(--muted); font-size: 16px; margin-top: 12px; max-width: 700px; }
+  .hero-meta { margin-top: 24px; display: flex; gap: 32px; flex-wrap: wrap; }
+  .hero-stat { }
+  .hero-stat .val { font-size: 36px; font-weight: 900; color: var(--yellow); }
+  .hero-stat .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* LAYOUT */
+  main { max-width: 1300px; margin: 0 auto; padding: 48px 40px; }
+  section { margin-bottom: 64px; }
+  h2 { font-size: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 28px; padding-bottom: 12px; border-bottom: 2px solid var(--yellow); display: flex; align-items: center; gap: 12px; }
+  h2 .icon { background: var(--yellow); color: var(--black); width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  h3 { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--yellow); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .card.yellow-border { border-color: var(--yellow); }
+  .card.green-border { border-color: var(--green); }
+  .card.red-border { border-color: var(--red); }
+  .card.blue-border { border-color: var(--blue); }
+
+  /* STAT CARD */
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-card .num { font-size: 42px; font-weight: 900; color: var(--yellow); }
+  .stat-card .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+  /* SEDE BLOCK */
+  .sede-header {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sede-name { font-size: 20px; font-weight: 800; text-transform: uppercase; }
+  .sede-name.camu { color: #F5D800; }
+  .sede-name.meda { color: #64b5f6; }
+  .sede-pill { font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 700; }
+  .sede-pill.camu { background: rgba(245,216,0,0.15); color: var(--yellow); border: 1px solid rgba(245,216,0,0.4); }
+  .sede-pill.meda { background: rgba(100,181,246,0.15); color: #64b5f6; border: 1px solid rgba(100,181,246,0.4); }
+
+  /* CONSULTANT CARD */
+  .consultant-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 12px;
+  }
+  .consultant-card .name { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .consultant-card .role { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+
+  /* TABLE */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th { text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--card2); }
+  .data-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: top; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* TAGS */
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px; margin: 2px; text-transform: uppercase; letter-spacing: 0.3px; }
+  .tag.green { background: rgba(76,175,80,0.2); color: #81c784; border: 1px solid rgba(76,175,80,0.3); }
+  .tag.red { background: rgba(229,57,53,0.2); color: #ef9a9a; border: 1px solid rgba(229,57,53,0.3); }
+  .tag.yellow { background: rgba(245,216,0,0.2); color: #F5D800; border: 1px solid rgba(245,216,0,0.3); }
+  .tag.blue { background: rgba(33,150,243,0.2); color: #90caf9; border: 1px solid rgba(33,150,243,0.3); }
+  .tag.orange { background: rgba(255,152,0,0.2); color: #ffcc80; border: 1px solid rgba(255,152,0,0.3); }
+  .tag.gray { background: rgba(255,255,255,0.08); color: var(--muted); border: 1px solid rgba(255,255,255,0.12); }
+  .tag.purple { background: rgba(156,39,176,0.2); color: #ce93d8; border: 1px solid rgba(156,39,176,0.3); }
+
+  /* FIELD SCHEMA */
+  .schema-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .schema-field:last-child { border-bottom: none; }
+  .field-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; margin-top: 2px; }
+  .field-name { font-weight: 600; font-size: 14px; }
+  .field-type { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .field-desc { font-size: 13px; color: #bbb; margin-top: 2px; }
+
+  /* FLOW */
+  .flow-step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--yellow); color: var(--black);
+    font-weight: 800; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-content .step-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .step-content .step-desc { color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+  /* PROBLEM / SOLUTION */
+  .issue-list { list-style: none; }
+  .issue-list li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04); align-items: flex-start; }
+  .issue-list li:last-child { border-bottom: none; }
+  .issue-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .issue-text strong { font-size: 14px; display: block; margin-bottom: 2px; }
+  .issue-text span { font-size: 13px; color: var(--muted); }
+
+  /* NOTE EXAMPLE */
+  .note-example {
+    background: var(--card2);
+    border-left: 3px solid var(--yellow);
+    padding: 10px 14px;
+    margin: 8px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    font-family: 'Courier New', monospace;
+    color: #ddd;
+  }
+  .note-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; font-family: 'Helvetica Neue', Arial, sans-serif; }
+
+  /* AIRTABLE SCHEMA */
+  .at-table {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .at-table-header {
+    background: var(--card2);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .at-table-icon { font-size: 20px; }
+  .at-table-name { font-weight: 800; font-size: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .at-table-desc { color: var(--muted); font-size: 13px; margin-left: auto; }
+  .at-fields { padding: 0 20px; }
+  .at-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .at-field:last-child { border-bottom: none; }
+  .at-field-type {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.5px; padding: 2px 7px; border-radius: 4px;
+    min-width: 80px; text-align: center;
+  }
+  .at-field-name { font-weight: 600; font-size: 14px; min-width: 200px; }
+  .at-field-desc { font-size: 13px; color: var(--muted); }
+  .at-field-source { font-size: 11px; color: rgba(255,255,255,0.3); margin-left: auto; }
+
+  .type-text { background: rgba(33,150,243,0.15); color: #90caf9; }
+  .type-phone { background: rgba(76,175,80,0.15); color: #81c784; }
+  .type-email { background: rgba(156,39,176,0.15); color: #ce93d8; }
+  .type-date { background: rgba(255,152,0,0.15); color: #ffcc80; }
+  .type-select { background: rgba(245,216,0,0.15); color: #F5D800; }
+  .type-link { background: rgba(229,57,53,0.15); color: #ef9a9a; }
+  .type-formula { background: rgba(0,188,212,0.15); color: #80deea; }
+  .type-number { background: rgba(255,87,34,0.15); color: #ffab91; }
+  .type-long { background: rgba(96,125,139,0.15); color: #b0bec5; }
+  .type-check { background: rgba(76,175,80,0.15); color: #a5d6a7; }
+
+  /* VIEW CARD */
+  .view-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+  .view-type { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--yellow); margin-bottom: 6px; }
+  .view-name { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+  .view-desc { font-size: 13px; color: var(--muted); }
+
+  /* STATUS LEGEND */
+  .status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .status-item { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+  .status-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+  .status-name { font-weight: 700; font-size: 14px; }
+  .status-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* INSIGHT BOX */
+  .insight {
+    background: rgba(245,216,0,0.05);
+    border: 1px solid rgba(245,216,0,0.25);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .insight .insight-title { color: var(--yellow); font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .insight p { color: #ccc; font-size: 13px; line-height: 1.5; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 900px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .status-grid { grid-template-columns: 1fr 1fr; }
+    main { padding: 24px 20px; }
+    header, .hero { padding-left: 20px; padding-right: 20px; }
+    .hero h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Enjoy <span>Club</span></div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <span style="color:var(--muted);font-size:13px;">Analisi Operativa</span>
+    <span class="badge">Scadenti → Airtable</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Analisi File <span>Scadenti</span><br>& Progetto Airtable</h1>
+  <p>Analisi approfondita dei 19 file Excel estratti da Camuzzago e Meda (gen–mag 2026), con mappa completa del workflow operativo e progettazione della soluzione su Airtable.</p>
+  <div class="hero-meta">
+    <div class="hero-stat"><div class="val">19</div><div class="lbl">File Excel</div></div>
+    <div class="hero-stat"><div class="val">5</div><div class="lbl">Mesi Coperti</div></div>
+    <div class="hero-stat"><div class="val">4</div><div class="lbl">Consulenti</div></div>
+    <div class="hero-stat"><div class="val">2</div><div class="lbl">Sedi</div></div>
+    <div class="hero-stat"><div class="val">~900</div><div class="lbl">Record Unici Stimati</div></div>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══════════════════════════════════════════
+     SEZIONE 1 — STRUTTURA FILE PER SEDE
+════════════════════════════════════════════ -->
+<section id="struttura">
+  <h2><span class="icon">📂</span> Struttura File per Sede</h2>
+
+  <!-- CAMUZZAGO -->
+  <div class="sede-header">
+    <div>
+      <div class="sede-name camu">Camuzzago — MFC</div>
+      <div style="color:var(--muted);font-size:13px;margin-top:4px;">9 file Excel · 2 consulenti principali · gen–mag 2026</div>
+    </div>
+    <span class="sede-pill camu">CAMU</span>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:28px;">
+
+    <div class="consultant-card" style="border-color:rgba(245,216,0,0.3);">
+      <div class="name">Raffaella Traspedini</div>
+      <div class="role" style="color:var(--yellow);">Responsabile</div>
+      <table class="data-table" style="margin-bottom:12px;">
+        <thead><tr><th>File</th><th>Righe</th><th>Sheet</th></tr></thead>
+        <tbody>
+          <tr><td>Gennaio 2026</td><td>145</td><td>Foglio1</td></tr>
+          <tr><td>Febbraio 2026</td><td>125</td><td>Foglio1</td></tr>
+          <tr><td>Marzo 2026</td><td>95</td><td>Foglio1</td></tr>
+          <tr><td>Aprile 2026</td><td>78</td><td>Foglio1</td></tr>
+          <tr><td>Maggio 2026 (provvisorio)</td><td>66</td><td>Foglio1</td></tr>
+        </tbody>
+      </table>
+      <div class="note-label">Schema colonne principale (Foglio1)</div>
+      <div class="note-example">Cognome | Nome | Cellulare | Data Fine Abb. | Ultimo Ingresso | Venditore | Abbonamento | [Note/Appuntamento] | [Prezzo] | [Codice CMC]</div>
+      <div style="margin-top:10px;">
+        <span class="tag yellow">145 rec gen</span>
+        <span class="tag yellow">125 rec feb</span>
+        <span class="tag orange">Foglio2 = sub-lista Daniela</span>
+      </div>
+    </div>
+
+    <div class="consultant-card" style="border-color:rgba(100,181,246,0.3);">
+      <div class="name">Daniela Casiraghi</div>
+      <div class="role" style="color:#64b5f6;">Consulente</div>
+      <table class="data-table" style="margin-bottom:12px;">
+        <thead><tr><th>File</th><th>Righe</th><th>Sheet</th></tr></thead>
+        <tbody>
+          <tr><td>Gennaio 2026</td><td>19</td><td>Foglio1</td></tr>
+          <tr><td>Febbraio 2026</td><td>15</td><td>Foglio2 (in file Raffa)</td></tr>
+          <tr><td>Marzo 2026</td><td>14</td><td>Foglio2 (in file Raffa)</td></tr>
+          <tr><td>Aprile 2026</td><td>18</td><td>Foglio2 + file dedicato</td></tr>
+        </tbody>
+      </table>
+      <div class="note-label">Schema colonne (Foglio2 Daniela)</div>
+      <div class="note-example">Cellulare | Cognome | Nome | Data Nascita | Data Fine Abb. | Ultimo Ingresso | Venditore | Abbonamento | [Stato/Note]</div>
+      <div style="margin-top:10px;">
+        <span class="tag blue">Email presente in alcuni file</span>
+        <span class="tag blue">Data Nascita sempre presente</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MEDA -->
+  <div class="sede-header">
+    <div>
+      <div class="sede-name meda">Meda — MFC</div>
+      <div style="color:var(--muted);font-size:13px;margin-top:4px;">10 file Excel · 2 consulenti principali · gen–mag 2026</div>
+    </div>
+    <span class="sede-pill meda">MEDA</span>
+  </div>
+
+  <div class="grid-2">
+
+    <div class="consultant-card" style="border-color:rgba(100,181,246,0.3);">
+      <div class="name">Luce Mangia</div>
+      <div class="role" style="color:#64b5f6;">Reception</div>
+      <table class="data-table" style="margin-bottom:12px;">
+        <thead><tr><th>File</th><th>Righe</th><th>Sheet</th></tr></thead>
+        <tbody>
+          <tr><td>Gennaio 2026</td><td>182</td><td>Foglio1</td></tr>
+          <tr><td>Febbraio 2026</td><td>104</td><td>Foglio1</td></tr>
+          <tr><td>Marzo 2026</td><td>230</td><td>Foglio1</td></tr>
+          <tr><td>Aprile 2026</td><td>71</td><td>APRILE + MOTIVI NON RINNOVI</td></tr>
+          <tr><td>Maggio 2026</td><td>49</td><td>Foglio1</td></tr>
+        </tbody>
+      </table>
+      <div class="note-label">Schema colonne (varia per mese)</div>
+      <div class="note-example">Cognome e Nome | [Inizio Abb.] | Fine Abb. | Venditore | Abbonamento | [Note sequenziali] | rich.ref./riattiv.</div>
+      <div style="margin-top:10px;">
+        <span class="tag blue">Note contatti più dettagliate</span>
+        <span class="tag red">Sheet dedicato motivi non rinnovo (aprile)</span>
+        <span class="tag orange">Nome unico (non separato)</span>
+      </div>
+    </div>
+
+    <div class="consultant-card" style="border-color:rgba(156,39,176,0.3);">
+      <div class="name">Martina Rigobello</div>
+      <div class="role" style="color:#ce93d8;">Consulente</div>
+      <table class="data-table" style="margin-bottom:12px;">
+        <thead><tr><th>File</th><th>Righe</th><th>Sheet</th></tr></thead>
+        <tbody>
+          <tr><td>Gennaio 2026</td><td>168</td><td>Foglio1</td></tr>
+          <tr><td>Febbraio 2026</td><td>44</td><td>Foglio1</td></tr>
+          <tr><td>Marzo 2026</td><td>122</td><td>Foglio1</td></tr>
+          <tr><td>Aprile 2026</td><td>35</td><td>Foglio1</td></tr>
+          <tr><td>Maggio 2026</td><td>40</td><td>MARTINA (file condiviso con Luce)</td></tr>
+        </tbody>
+      </table>
+      <div class="note-label">Schema colonne</div>
+      <div class="note-example">Cognome e Nome | Cellulare | Anni | Data Inizio | Data Fine | Venditore | Abbonamento | [Note] | TOT | RS</div>
+      <div style="margin-top:10px;">
+        <span class="tag purple">Colonne TOT e RS (importi rinnovo)</span>
+        <span class="tag purple">Cellulare sempre presente</span>
+        <span class="tag orange">Maggio: sheet condiviso LUCE+MARTINA</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SEZIONE 2 — DATI ESTRATTI: CAMPO PER CAMPO
+════════════════════════════════════════════ -->
+<section id="campi">
+  <h2><span class="icon">🔬</span> Mappa Completa dei Campi Rilevati</h2>
+
+  <div class="insight">
+    <div class="insight-title">⚠️ Problema critico di standardizzazione</div>
+    <p>Ogni consulente usa colonne diverse, nomi di campo diversi e posizioni diverse per gli stessi dati. La colonna "Venditore" può essere in posizione 5 o 3 a seconda del file. Il nome del socio è separato (Cognome + Nome) in Camu, unito in Meda. L'età è presente come campo solo in Meda/Martina. Queste discrepanze rendono impossibile qualsiasi analisi aggregata senza normalizzazione manuale.</p>
+  </div>
+
+  <div class="grid-2">
+
+    <div class="card">
+      <h3>Campi Anagrafici</h3>
+      <div class="schema-field">
+        <div class="field-icon" style="background:rgba(33,150,243,0.2);color:#90caf9;">👤</div>
+        <div>
+          <div class="field-name">Cognome + Nome</div>
+          <div class="field-type">Testo</div>
+          <div class="field-desc">Separati in Camu, uniti in un solo campo in Meda (Lucy). Presenti in tutti i file.</div>
+        </div>
+      </div>
+      <div class="schema-field">
+        <div class="field-icon" style="background:rgba(76,175,80,0.2);color:#81c784;">📱</div>
+        <div>
+          <div class="field-name">Cellulare</div>
+          <div class="field-type">Testo (non standardizzato)</div>
+          <div class="field-desc">Presente in tutti. Formato variabile: "0039 3xx…", "3xx…", senza prefisso. Alcuni record hanno doppio numero nel campo (es. papa/figlio).</div>
+        </div>
+      </div>
+      <div class="schema-field">
+        <div class="field-icon" style="background:rgba(156,39,176,0.2);color:#ce93d8;">✉️</div>
+        <div>
+          <div class="field-name">Email</div>
+          <div class="field-type">Testo</div>
+          <div class="field-desc">Presente solo in Camu (file più recenti: Foglio2 Raffa, Daniela). Assente in Meda. Progressivamente introdotta.</div>
+        </div>
+      </div>
+      <div class="schema-field">
+        <div class="field-icon" style="background:rgba(255,152,0,0.2);color:#ffcc80;">🎂</div>
+        <div>
+          <div class="field-name">Data Nascita / Età</div>
+          <div class="field-type">Data / Numero</div>
+          <div class="field-desc">Data Nascita in Camu (Daniela e Maggio provvisorio). Età come numero intero in Meda/Martina. Assente in Lucy.</div>
+        </div>
+      </div>
+      <div class="schema-field">
+        <div class="field-icon" style="background:rgba(245,216,0,0.15);color:#F5D800;">👨‍👩‍👧</div>
+        <div>
+          <div class="field-name">Nome Genitore</div>
+          <div class="field-type">Testo</div>
+          <div class="field-desc">Presente solo nel file Maggio Camu (provvisorio). Usato per soci minorenni o studenti.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Campi Abbonamento</h3>
+      <div class="schema-field">
+        <div class="field-icon" style="background:rgba(245,216,0,0.2);color:#F5D800;">📋</div>
+        <div>
+          <div class="field-name">Abbonamento</div>
+          <div class="field-type">Testo lungo</div>
+          <div class="field-desc">Nome completo del prodotto. Contiene tipo, durata, modalità rinnovo (es. "Vip libero 12 mesi Rinnovo 2025 2 F+NF"). Può contenere più abbonamenti separati da virgola.</div>
+        </div>
+      </div>
+      <div class="schema-field">
+        <div class="field-icon" style="background:rgba(255,152,0,0.2);color:#ffcc80;">📅</div>
+        <div>
+          <div class="field-name">Data Fine Abbonamento</div>
+          <div class="field-type">Data</div>
+          <div class="field-desc">Presente in tutti i file. Campo chiave per la lista scadenti mensile. Sempre valorizzato.</div>
+        </div>
+      </div>
+      <div class="schema-field">
+        <div class="field-icon" style="background:rgba(255,152,0,0.2);color:#ffcc80;">📅</div>
+        <div>
+          <div class="field-name">Data Inizio Abbonamento</div>
+          <div class="field-type">Data</div>
+          <div class="field-desc">Presente nella maggior parte dei file Meda. In alcuni file Camu è assente (solo fine). Utile per calcolare durata effettiva.</div>
+        </div>
+      </div>
+      <div class="schema-field">
+        <div class="field-icon" style="background:rgba(229,57,53,0.2);color:#ef9a9a;">🚪</div>
+        <div>
+          <div class="field-name">Ultimo Ingresso</div>
+          <div class="field-type">Data</div>
+          <div class="field-desc">Presente in Camu sempre. In Meda presente in alcuni file. Indicatore critico di attività reale del socio.</div>
+        </div>
+      </div>
+      <div class="schema-field">
+        <div class="field-icon" style="background:rgba(33,150,243,0.2);color:#90caf9;">👔</div>
+        <div>
+          <div class="field-name">Venditore</div>
+          <div class="field-type">Testo</div>
+          <div class="field-desc">Formato: "Ruolo - Nome Cognome" (es. "Consulente Rigobello Martina", "Responsabile - Traspedini Raffaella", "Reception Luce Mangia"). In alcuni record vuoto.</div>
+        </div>
+      </div>
+      <div class="schema-field">
+        <div class="field-icon" style="background:rgba(255,87,34,0.2);color:#ffab91;">💶</div>
+        <div>
+          <div class="field-name">Prezzo Rinnovo (TOT / RS)</div>
+          <div class="field-type">Numero</div>
+          <div class="field-desc">In Camu: colonna numerica separata in alcuni file Raffa. In Meda/Martina: colonne TOT e RS. Indica il valore economico del rinnovo proposto.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3>Colonne di Tracciamento Contatti (i dati più operativi)</h3>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">Queste colonne libere sono il cuore del workflow. Non hanno nome fisso, non hanno struttura, ma contengono tutte le informazioni operative sullo stato del contatto.</p>
+    <div class="grid-2">
+      <div>
+        <div class="note-label">Appuntamenti fissati (Camu - Raffa)</div>
+        <div class="note-example">"29/1 ore 16.00"</div>
+        <div class="note-example">"14/3 ore 10.00"</div>
+        <div class="note-example">"16/4 ore 13.00"</div>
+        <div class="note-label" style="margin-top:12px;">Status aperti (Camu)</div>
+        <div class="note-example">"bonifico"</div>
+        <div class="note-example">"fine mese"</div>
+        <div class="note-example">"febbraio"</div>
+        <div class="note-example">"dopo il 23"</div>
+        <div class="note-label" style="margin-top:12px;">Motivi non rinnovo (Camu)</div>
+        <div class="note-example">"trasferita"</div>
+        <div class="note-example">"cambio lavoro"</div>
+        <div class="note-example">"estero"</div>
+        <div class="note-example">"partorisce a marzo"</div>
+      </div>
+      <div>
+        <div class="note-label">Log contatti sequenziale (Meda - Lucy)</div>
+        <div class="note-example">"30/1 n.r. inviato wa+ parlato - 6/2 wa"</div>
+        <div class="note-example">"7/1 no risp. Wa 10/1 dato prezzo wa"</div>
+        <div class="note-example">"30/1 avv - APP. 2 h.14,30 - dto prezzi avv. Entro scad.6/2 wa"</div>
+        <div class="note-example">"14/4 ci pensa"</div>
+        <div class="note-example">"4/3 n,r,"</div>
+        <div class="note-label" style="margin-top:12px;">Note soci (Meda - Martina)</div>
+        <div class="note-example">"probl fam"</div>
+        <div class="note-example">"mancato padre, presa"</div>
+        <div class="note-label" style="margin-top:12px;">Referral/Riattivazioni (Meda - Lucy)</div>
+        <div class="note-example">Colonna "rich.ref./riattiv" — traccia richieste di referral o riattivazione dopo abbandono</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOTIVI NON RINNOVI -->
+  <div class="card" style="margin-top:20px;border-color:rgba(229,57,53,0.3);">
+    <h3 style="color:var(--red);">Sheet "Motivi Non Rinnovi" — Solo Meda/Lucy Aprile</h3>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:14px;">Lucy è l'unica consulente che mantiene un foglio strutturato dei motivi di abbandono. Questa è una best practice che va estesa a tutti.</p>
+    <table class="data-table">
+      <thead><tr><th>Socio</th><th>Motivazione Registrata</th></tr></thead>
+      <tbody>
+        <tr><td>CALVI UMBERTO</td><td>Ha frequentato molto poco, è sempre in giro per l'Italia in trasferta</td></tr>
+        <tr><td>MIZZOTTI JESSICA</td><td>Non è in Italia, è venuta pochissimo</td></tr>
+        <tr><td>LAZZARO RITA</td><td>È la mamma di Sara ns. ex consulente, non rinnova</td></tr>
+        <tr><td>DEL PERO GABRIELE</td><td>Ha una forte depressione, non rinnova</td></tr>
+        <tr><td>+ altri 11 casi</td><td>Motivi vari documentati</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SEZIONE 3 — WORKFLOW ATTUALE
+════════════════════════════════════════════ -->
+<section id="workflow">
+  <h2><span class="icon">⚙️</span> Workflow Operativo Attuale</h2>
+
+  <div class="grid-2" style="margin-bottom:28px;">
+    <div class="card">
+      <h3>Come Funziona il Processo</h3>
+      <div class="flow-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Estrazione Mensile</div>
+          <div class="step-desc">Ad inizio mese, ogni consulente estrae dal gestionale i soci con abbonamento in scadenza nel mese corrente. Il file viene salvato come Excel.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Contatto Telefonico / WhatsApp</div>
+          <div class="step-desc">Il consulente contatta ogni socio per proporre il rinnovo. Usa il cellulare direttamente dalla lista. I tentativi vengono annotati nelle colonne libere del file.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Fissare Appuntamento</div>
+          <div class="step-desc">Se il socio è interessato, viene fissato un appuntamento in sede. La data viene scritta nelle colonne libere (es. "14/3 ore 10.00").</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Rinnovo in Sede</div>
+          <div class="step-desc">L'appuntamento porta al rinnovo. In alcuni file viene annotato l'importo del rinnovo o il metodo di pagamento ("bonifico"). Il record sparisce dalla lista del mese successivo.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <div class="step-title">Non Rinnovo</div>
+          <div class="step-desc">Se il socio non rinnova, viene annotato il motivo nelle colonne libere. Solo Lucy mantiene un foglio strutturato dei motivi. Gli altri usano testo libero.</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:16px;">
+        <h3>Differenze tra Sedi</h3>
+        <table class="data-table">
+          <thead><tr><th>Aspetto</th><th>Camuzzago</th><th>Meda</th></tr></thead>
+          <tbody>
+            <tr><td>Note contatti</td><td>Colonna singola, data+ora</td><td>Log progressivo multi-tentativo</td></tr>
+            <tr><td>Email socio</td><td>Presente (in crescita)</td><td>Assente</td></tr>
+            <tr><td>Età socio</td><td>Data nascita (alcuni)</td><td>Età numerica (Martina)</td></tr>
+            <tr><td>Nome/Cognome</td><td>Separati</td><td>Campo unico</td></tr>
+            <tr><td>Motivi abbandono</td><td>Testo libero sparso</td><td>Sheet dedicato (solo aprile)</td></tr>
+            <tr><td>Collaborazione</td><td>Raffa + Daniela (file separati)</td><td>Maggio: file condiviso Luce+Martina</td></tr>
+            <tr><td>Prezzo rinnovo</td><td>Colonna numerica (alcuni mesi)</td><td>TOT + RS su Martina</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Abbreviazioni Chiave nei File</h3>
+        <table class="data-table">
+          <thead><tr><th>Sigla</th><th>Significato</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag yellow">wa</span></td><td>Contatto WhatsApp inviato</td></tr>
+            <tr><td><span class="tag red">n.r.</span></td><td>Non risposto</td></tr>
+            <tr><td><span class="tag blue">app.</span></td><td>Appuntamento fissato</td></tr>
+            <tr><td><span class="tag green">AR</span></td><td>Abbonamento Rinnovo (tipo prodotto)</td></tr>
+            <tr><td><span class="tag orange">2 F+NF</span></td><td>Accesso 2 Filiali: Fitness + Non Fitness</td></tr>
+            <tr><td><span class="tag gray">1NF</span></td><td>1 Non Frequentante (nucleo familiare)</td></tr>
+            <tr><td><span class="tag purple">rich.ref.</span></td><td>Richiesta referral (porta un amico)</td></tr>
+            <tr><td><span class="tag blue">TOT</span></td><td>Totale importo rinnovo</td></tr>
+            <tr><td><span class="tag blue">RS</span></td><td>Probabilmente: Rata / Rate o Sconto</td></tr>
+            <tr><td><span class="tag gray">cmc xxx</span></td><td>Codice CMC del socio nel gestionale</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEMI -->
+  <div class="card red-border">
+    <h3 style="color:var(--red);">🚨 Problemi del Sistema Attuale</h3>
+    <ul class="issue-list">
+      <li>
+        <span class="issue-icon">📊</span>
+        <div class="issue-text">
+          <strong>Zero visibilità aggregata</strong>
+          <span>Non esiste nessuna vista unificata Camuzzago + Meda. Per sapere quanti soci scadono a marzo in totale, bisogna aprire 4 file diversi e sommare manualmente.</span>
+        </div>
+      </li>
+      <li>
+        <span class="issue-icon">🔄</span>
+        <div class="issue-text">
+          <strong>Duplicati tra mesi non gestiti</strong>
+          <span>Lo stesso socio appare nel file di gennaio e poi di nuovo in febbraio se non ha rinnovato. Non c'è un modo semplice per vedere la storia di un socio attraverso i mesi.</span>
+        </div>
+      </li>
+      <li>
+        <span class="issue-icon">📝</span>
+        <div class="issue-text">
+          <strong>Note non strutturate</strong>
+          <span>Il log dei contatti è testo libero. Impossibile filtrare "tutti i soci che non hanno risposto" o "chi ha appuntamento domani". Lucy usa più colonne per lo stesso tipo di info.</span>
+        </div>
+      </li>
+      <li>
+        <span class="issue-icon">🔔</span>
+        <div class="issue-text">
+          <strong>Nessun sistema di reminder automatico</strong>
+          <span>I consulenti devono ricordare manualmente di richiamare un socio dopo X giorni. Non c'è nessun alert per appuntamenti imminenti o scadenze urgenti.</span>
+        </div>
+      </li>
+      <li>
+        <span class="issue-icon">👁️</span>
+        <div class="issue-text">
+          <strong>No visibilità tra consulenti</strong>
+          <span>Raffaella non vede cosa sta facendo Daniela sui suoi soci. Luce non vede i soci di Martina. Se un socio chiama la reception chiedendo di rinnovare, il consulente assegnato non lo sa.</span>
+        </div>
+      </li>
+      <li>
+        <span class="issue-icon">🗃️</span>
+        <div class="issue-text">
+          <strong>Schema campi inconsistente</strong>
+          <span>Ogni file ha un ordine di colonne diverso. Camu ha Cognome+Nome separati, Meda li tiene uniti. L'email è solo in alcuni file. Impossibile automatizzare l'import senza normalizzazione.</span>
+        </div>
+      </li>
+      <li>
+        <span class="issue-icon">📉</span>
+        <div class="issue-text">
+          <strong>Nessuna metrica di performance</strong>
+          <span>Non si sa quanti soci ha contattato Daniela questo mese, qual è il tasso di rinnovo di Martina, o quale abbonamento si rinnova di più. I dati ci sono ma sono inaccessibili.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SEZIONE 4 — PROGETTO AIRTABLE
+════════════════════════════════════════════ -->
+<section id="airtable">
+  <h2><span class="icon">🗄️</span> Progetto Airtable — Struttura Proposta</h2>
+
+  <div class="insight">
+    <div class="insight-title">💡 Obiettivo</div>
+    <p>Creare un'unica base Airtable per entrambe le sedi con interfacce separate per Camuzzago e Meda. Ogni consulente vede e gestisce i propri soci scadenti in un'interfaccia pulita, con stato del contatto strutturato, log delle interazioni e alert automatici. La direzione ha visibilità aggregata su tutto.</p>
+  </div>
+
+  <!-- TABELLA 1: SOCI SCADENTI -->
+  <div class="at-table">
+    <div class="at-table-header">
+      <span class="at-table-icon">👥</span>
+      <span class="at-table-name">Soci Scadenti</span>
+      <span class="at-table-desc">Tabella principale — un record per ogni socio in scadenza</span>
+    </div>
+    <div class="at-fields">
+      <div class="at-field">
+        <span class="at-field-type type-text">Testo</span>
+        <span class="at-field-name">Cognome</span>
+        <span class="at-field-desc">Obbligatorio. Separato per ordinamento e filtro.</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-text">Testo</span>
+        <span class="at-field-name">Nome</span>
+        <span class="at-field-desc">Obbligatorio.</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-phone">Telefono</span>
+        <span class="at-field-name">Cellulare</span>
+        <span class="at-field-desc">Click-to-call. Normalizzare formato al momento dell'import (+39 3xx).</span>
+        <span class="at-field-source">Tutti i file</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-email">Email</span>
+        <span class="at-field-name">Email</span>
+        <span class="at-field-desc">Facoltativo. Da richiedere progressivamente al momento del rinnovo.</span>
+        <span class="at-field-source">Camu (parziale)</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-date">Data</span>
+        <span class="at-field-name">Data Nascita</span>
+        <span class="at-field-desc">Per calcolo automatico età e segmentazione.</span>
+        <span class="at-field-source">Camu Daniela + Mag provv.</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-formula">Formula</span>
+        <span class="at-field-name">Età</span>
+        <span class="at-field-desc">DATETIME_DIFF(TODAY(), {Data Nascita}, 'years')</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-select">Selezione</span>
+        <span class="at-field-name">Sede</span>
+        <span class="at-field-desc">Camuzzago / Meda. Campo fondamentale per separare le viste.</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-link">Link</span>
+        <span class="at-field-name">Consulente</span>
+        <span class="at-field-desc">Collegamento alla tabella Consulenti. Determina chi gestisce il contatto.</span>
+        <span class="at-field-source">Campo "Venditore"</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-long">Testo lungo</span>
+        <span class="at-field-name">Abbonamento Corrente</span>
+        <span class="at-field-desc">Descrizione completa del prodotto in scadenza.</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-date">Data</span>
+        <span class="at-field-name">Data Inizio Abbonamento</span>
+        <span class="at-field-desc">Facoltativo. Utile per calcolare durata effettiva.</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-date">Data</span>
+        <span class="at-field-name">Data Fine Abbonamento</span>
+        <span class="at-field-desc">Obbligatorio. Campo primario per ordinamento e filtri di urgenza.</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-formula">Formula</span>
+        <span class="at-field-name">Giorni alla Scadenza</span>
+        <span class="at-field-desc">DATETIME_DIFF({Data Fine Abbonamento}, TODAY(), 'days'). Negativo = già scaduto.</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-formula">Formula</span>
+        <span class="at-field-name">Urgenza</span>
+        <span class="at-field-desc">Formula IF: 🔴 Scaduto / 🟠 Urgente (&lt;7gg) / 🟡 Prossimo (&lt;30gg) / 🟢 In tempo</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-date">Data</span>
+        <span class="at-field-name">Ultimo Ingresso</span>
+        <span class="at-field-desc">Indicatore di rischio abbandono. Lungo silenzio = priorità alta sul contatto.</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-select">Selezione</span>
+        <span class="at-field-name">Stato Contatto</span>
+        <span class="at-field-desc">Pipeline del contatto. Vedi legenda stati sotto.</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-date">Data</span>
+        <span class="at-field-name">Data Appuntamento</span>
+        <span class="at-field-desc">Quando è fissato l'incontro in sede. Usato per reminder automatici.</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-number">Valuta</span>
+        <span class="at-field-name">Prezzo Rinnovo Proposto</span>
+        <span class="at-field-desc">Importo offerto al socio per il rinnovo.</span>
+        <span class="at-field-source">TOT / col. prezzo Raffa</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-select">Selezione</span>
+        <span class="at-field-name">Motivo Non Rinnovo</span>
+        <span class="at-field-desc">Compilato solo se lo stato è "Non rinnova". Categorie: Economico / Trasloco / Lavoro / Salute / Poca frequenza / Non raggiungibile / Altro</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-long">Testo lungo</span>
+        <span class="at-field-name">Note</span>
+        <span class="at-field-desc">Campo libero per dettagli non strutturabili. Sostituisce le colonne libere attuali.</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-check">Checkbox</span>
+        <span class="at-field-name">Richiesta Referral</span>
+        <span class="at-field-desc">Il socio ha segnalato un potenziale nuovo cliente.</span>
+        <span class="at-field-source">rich.ref. / riattiv.</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-text">Testo</span>
+        <span class="at-field-name">Nome Genitore</span>
+        <span class="at-field-desc">Per soci minorenni o studenti con genitore di riferimento.</span>
+        <span class="at-field-source">Camu Maggio provvisorio</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-text">Testo</span>
+        <span class="at-field-name">Codice Gestionale</span>
+        <span class="at-field-desc">Codice CMC del socio nel software gestionale. Per ricerche incrociate.</span>
+        <span class="at-field-source">cmc xxx (Raffa)</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-link">Link</span>
+        <span class="at-field-name">Log Contatti</span>
+        <span class="at-field-desc">Collegamento alla tabella Log Contatti. Ogni tentativo = un record separato.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABELLA 2: LOG CONTATTI -->
+  <div class="at-table">
+    <div class="at-table-header">
+      <span class="at-table-icon">📞</span>
+      <span class="at-table-name">Log Contatti</span>
+      <span class="at-table-desc">Un record per ogni tentativo o interazione — sostituisce le note libere cronologiche</span>
+    </div>
+    <div class="at-fields">
+      <div class="at-field">
+        <span class="at-field-type type-link">Link</span>
+        <span class="at-field-name">Socio</span>
+        <span class="at-field-desc">Collegamento a Soci Scadenti. Relazione molti-a-uno.</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-date">Data</span>
+        <span class="at-field-name">Data Contatto</span>
+        <span class="at-field-desc">Quando è avvenuto il tentativo.</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-select">Selezione</span>
+        <span class="at-field-name">Canale</span>
+        <span class="at-field-desc">📱 WhatsApp / 📞 Telefono / 🚶 In persona / ✉️ Email</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-select">Selezione</span>
+        <span class="at-field-name">Esito</span>
+        <span class="at-field-desc">Non risposto / Messaggio lasciato / Parlato / Appuntamento fissato / Rinnovato / Non rinnova / Da richiamare</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-long">Testo lungo</span>
+        <span class="at-field-name">Note</span>
+        <span class="at-field-desc">Dettaglio della conversazione. Es: "dato prezzo, ci pensa, richiamare giovedì"</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-link">Link</span>
+        <span class="at-field-name">Consulente</span>
+        <span class="at-field-desc">Chi ha effettuato il contatto.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABELLA 3: CONSULENTI -->
+  <div class="at-table">
+    <div class="at-table-header">
+      <span class="at-table-icon">👔</span>
+      <span class="at-table-name">Consulenti</span>
+      <span class="at-table-desc">Anagrafica consulenti — determina accessi e viste personalizzate</span>
+    </div>
+    <div class="at-fields">
+      <div class="at-field">
+        <span class="at-field-type type-text">Testo</span>
+        <span class="at-field-name">Nome Cognome</span>
+        <span class="at-field-desc">Traspedini Raffaella, Casiraghi Daniela, Mangia Luce, Rigobello Martina</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-select">Selezione</span>
+        <span class="at-field-name">Ruolo</span>
+        <span class="at-field-desc">Responsabile / Consulente / Reception</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-select">Selezione</span>
+        <span class="at-field-name">Sede</span>
+        <span class="at-field-desc">Camuzzago / Meda</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-email">Email</span>
+        <span class="at-field-name">Email</span>
+        <span class="at-field-desc">Per notifiche automatiche da Airtable.</span>
+      </div>
+      <div class="at-field">
+        <span class="at-field-type type-formula">Formula</span>
+        <span class="at-field-name">Tot Soci Assegnati</span>
+        <span class="at-field-desc">COUNT({Soci Scadenti}) — da rollup sulla relazione.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SEZIONE 5 — STATI E PIPELINE
+════════════════════════════════════════════ -->
+<section id="stati">
+  <h2><span class="icon">🚦</span> Pipeline degli Stati — Campo "Stato Contatto"</h2>
+
+  <div class="status-grid">
+    <div class="status-item">
+      <div><span class="status-dot" style="background:#9e9e9e;"></span><span class="status-name">⬜ Da Contattare</span></div>
+      <div class="status-desc">Socio appena entrato in lista. Nessun contatto ancora effettuato.</div>
+    </div>
+    <div class="status-item">
+      <div><span class="status-dot" style="background:#ff9800;"></span><span class="status-name">🟠 In Attesa Risposta</span></div>
+      <div class="status-desc">Contatto inviato (WA/tel), nessuna risposta ancora. Corrisponde al "n.r." attuale.</div>
+    </div>
+    <div class="status-item">
+      <div><span class="status-dot" style="background:#2196F3;"></span><span class="status-name">🔵 In Trattativa</span></div>
+      <div class="status-desc">Si è parlato col socio. Sta valutando, chiede tempo, "ci pensa".</div>
+    </div>
+    <div class="status-item">
+      <div><span class="status-dot" style="background:#9c27b0;"></span><span class="status-name">🟣 Appuntamento Fissato</span></div>
+      <div class="status-desc">Data e ora dell'appuntamento in sede confermata. Trigger per reminder automatico.</div>
+    </div>
+    <div class="status-item">
+      <div><span class="status-dot" style="background:#4caf50;"></span><span class="status-name">🟢 Rinnovato</span></div>
+      <div class="status-desc">Il rinnovo è stato completato. Record archivabile. Valorizzare il prezzo.</div>
+    </div>
+    <div class="status-item">
+      <div><span class="status-dot" style="background:#e53935;"></span><span class="status-name">🔴 Non Rinnova</span></div>
+      <div class="status-desc">Abbandono confermato. Compilare il campo "Motivo Non Rinnovo". Dato prezioso per analisi churn.</div>
+    </div>
+    <div class="status-item">
+      <div><span class="status-dot" style="background:#795548;"></span><span class="status-name">🟤 Non Raggiungibile</span></div>
+      <div class="status-desc">Multipli tentativi senza risposta. Socio irreperibile. Da segnalare alla direzione.</div>
+    </div>
+    <div class="status-item">
+      <div><span class="status-dot" style="background:#607d8b;"></span><span class="status-name">⭕ Rimandato</span></div>
+      <div class="status-desc">Il socio ha chiesto di essere ricontattato in data futura. Es. "fine mese", "dopo Pasqua".</div>
+    </div>
+    <div class="status-item">
+      <div><span class="status-dot" style="background:#00bcd4;"></span><span class="status-name">🔷 Referral Generato</span></div>
+      <div class="status-desc">Il socio ha segnalato un potenziale cliente (anche se non rinnova). Da gestire a parte.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SEZIONE 6 — VISTE E INTERFACCE
+════════════════════════════════════════════ -->
+<section id="viste">
+  <h2><span class="icon">👁️</span> Viste e Interfacce Consigliate</h2>
+
+  <div class="grid-2">
+    <div>
+      <h3>Viste per Consulente</h3>
+      <div class="view-card">
+        <div class="view-type">📋 Grid View</div>
+        <div class="view-name">I miei soci in scadenza — [SEDE]</div>
+        <div class="view-desc">Vista personale filtrata per consulente + sede. Ordinata per data scadenza. Mostra urgenza, stato, ultimo ingresso. Ogni consulente vede solo i suoi soci.</div>
+      </div>
+      <div class="view-card">
+        <div class="view-type">📅 Calendar View</div>
+        <div class="view-name">Appuntamenti del Mese</div>
+        <div class="view-desc">Calendario basato su "Data Appuntamento". Permette al consulente di vedere la sua agenda rinnovi giornaliera.</div>
+      </div>
+      <div class="view-card">
+        <div class="view-type">🗂️ Kanban View</div>
+        <div class="view-name">Pipeline per Stato</div>
+        <div class="view-desc">Colonne: Da Contattare → In Attesa → In Trattativa → Appuntamento → Concluso. Drag&amp;drop per aggiornare lo stato.</div>
+      </div>
+      <div class="view-card">
+        <div class="view-type">🔴 Gallery / Grid</div>
+        <div class="view-name">Urgenti — Scadenza entro 7 giorni</div>
+        <div class="view-desc">Filtro: {Giorni alla Scadenza} &lt; 7. Vista ad alta priorità per azioni immediate.</div>
+      </div>
+    </div>
+    <div>
+      <h3>Viste per Direzione</h3>
+      <div class="view-card">
+        <div class="view-type">📊 Grid / Summary</div>
+        <div class="view-name">Overview Generale — Tutte le Sedi</div>
+        <div class="view-desc">Aggregato completo. Filtri per sede, mese di scadenza, consulente. Metriche: totale scadenti, % rinnovati, % non rinnovati, % in trattativa.</div>
+      </div>
+      <div class="view-card">
+        <div class="view-type">📈 Summary View</div>
+        <div class="view-name">Performance Consulenti</div>
+        <div class="view-desc">Raggruppato per Consulente. Conta soci assegnati, rinnovati, non rinnovati. Calcola tasso di conversione. Confronto Camu vs Meda.</div>
+      </div>
+      <div class="view-card">
+        <div class="view-type">📉 Grid View</div>
+        <div class="view-name">Churn Analysis — Non Rinnovati</div>
+        <div class="view-desc">Filtro: Stato = "Non Rinnova". Raggruppato per Motivo. Mostra pattern di abbandono per tipo abbonamento, età, sede, periodo.</div>
+      </div>
+      <div class="view-card">
+        <div class="view-type">🗓️ Grid View</div>
+        <div class="view-name">Scadenze del Mese Prossimo</div>
+        <div class="view-desc">Filtro: {Data Fine Abbonamento} nel mese successivo. Permette di prepararsi in anticipo prima che i soci entrino nella lista "urgenti".</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SEZIONE 7 — PIANO DI MIGRAZIONE
+════════════════════════════════════════════ -->
+<section id="migrazione">
+  <h2><span class="icon">🚀</span> Piano di Migrazione in 4 Fasi</h2>
+
+  <div class="grid-2">
+
+    <div class="card yellow-border">
+      <h3 style="color:var(--yellow);">Fase 1 — Setup Base Airtable</h3>
+      <div class="flow-step">
+        <div class="step-num" style="width:24px;height:24px;font-size:12px;">1</div>
+        <div class="step-content">
+          <div class="step-title">Creare la base "MFC Scadenti"</div>
+          <div class="step-desc">3 tabelle: Soci Scadenti, Log Contatti, Consulenti</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num" style="width:24px;height:24px;font-size:12px;">2</div>
+        <div class="step-content">
+          <div class="step-title">Configurare i campi</div>
+          <div class="step-desc">Creare tutti i campi con tipi corretti, le selezioni con tutti i valori, le formule urgenza/età</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num" style="width:24px;height:24px;font-size:12px;">3</div>
+        <div class="step-content">
+          <div class="step-title">Inserire i 4 consulenti</div>
+          <div class="step-desc">Popolare la tabella Consulenti con Raffaella, Daniela, Luce, Martina</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Fase 2 — Import Dati Mese Corrente</h3>
+      <div class="flow-step">
+        <div class="step-num" style="width:24px;height:24px;font-size:12px;">1</div>
+        <div class="step-content">
+          <div class="step-title">Normalizzare i file maggio 2026</div>
+          <div class="step-desc">Script Python per unificare i 4 file maggio in un unico CSV normalizzato con colonne standard</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num" style="width:24px;height:24px;font-size:12px;">2</div>
+        <div class="step-content">
+          <div class="step-title">Import CSV in Airtable</div>
+          <div class="step-desc">Upload diretto. Mappatura manuale delle colonne nella UI di Airtable</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num" style="width:24px;height:24px;font-size:12px;">3</div>
+        <div class="step-content">
+          <div class="step-title">Verifica qualità dati</div>
+          <div class="step-desc">Controllo duplicati, cellulari malformati, venditori non mappati a consulente</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Fase 3 — Formazione e Go-Live</h3>
+      <div class="flow-step">
+        <div class="step-num" style="width:24px;height:24px;font-size:12px;">1</div>
+        <div class="step-content">
+          <div class="step-title">Configurare le viste per consulente</div>
+          <div class="step-desc">Una vista personale per ciascuno, filtrata sul proprio nome. Accesso solo ai propri soci.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num" style="width:24px;height:24px;font-size:12px;">2</div>
+        <div class="step-content">
+          <div class="step-title">Sessione formazione (30 min)</div>
+          <div class="step-desc">Come aggiornare lo stato, aggiungere un log contatto, fissare appuntamento. Solo le azioni quotidiane.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num" style="width:24px;height:24px;font-size:12px;">3</div>
+        <div class="step-content">
+          <div class="step-title">Parallelo per 2 settimane</div>
+          <div class="step-desc">I consulenti usano Airtable + il file Excel in parallelo per sicurezza. Poi si abbandona Excel.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card green-border">
+      <h3 style="color:var(--green);">Fase 4 — Automazioni e Ottimizzazione</h3>
+      <div class="flow-step">
+        <div class="step-num" style="width:24px;height:24px;font-size:12px;">1</div>
+        <div class="step-content">
+          <div class="step-title">Automazione: Reminder Appuntamento</div>
+          <div class="step-desc">Notifica WhatsApp/Email al consulente il giorno prima dell'appuntamento</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num" style="width:24px;height:24px;font-size:12px;">2</div>
+        <div class="step-content">
+          <div class="step-title">Automazione: Nuovo Scadente</div>
+          <div class="step-desc">Ogni mese, import automatico dei nuovi scadenti tramite CSV o API gestionale</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num" style="width:24px;height:24px;font-size:12px;">3</div>
+        <div class="step-content">
+          <div class="step-title">Dashboard direzione</div>
+          <div class="step-desc">Report mensile automatico con tasso rinnovo per sede, per consulente, per tipo abbonamento</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- QUICK WINS -->
+  <div class="card" style="margin-top:24px;background:rgba(76,175,80,0.05);border-color:rgba(76,175,80,0.3);">
+    <h3 style="color:var(--green);">✅ Cosa Guadagnano i Consulenti Immediatamente</h3>
+    <div class="grid-3" style="margin-top:16px;">
+      <div>
+        <div class="tag green" style="margin-bottom:8px;">CAMU + MEDA</div>
+        <p style="font-size:13px;color:#ccc;">Vista unificata dei propri soci senza aprire 5 file diversi</p>
+      </div>
+      <div>
+        <div class="tag green" style="margin-bottom:8px;">TUTTI</div>
+        <p style="font-size:13px;color:#ccc;">Stato del contatto sempre aggiornato e visibile a colpo d'occhio</p>
+      </div>
+      <div>
+        <div class="tag green" style="margin-bottom:8px;">TUTTI</div>
+        <p style="font-size:13px;color:#ccc;">Nessuna nota persa: log contatti strutturato e cronologico</p>
+      </div>
+      <div>
+        <div class="tag green" style="margin-bottom:8px;">DIREZIONE</div>
+        <p style="font-size:13px;color:#ccc;">Tasso di rinnovo reale per consulente senza calcoli manuali</p>
+      </div>
+      <div>
+        <div class="tag green" style="margin-bottom:8px;">TUTTI</div>
+        <p style="font-size:13px;color:#ccc;">Reminder automatici per gli appuntamenti — zero dimenticate</p>
+      </div>
+      <div>
+        <div class="tag green" style="margin-bottom:8px;">MARKETING</div>
+        <p style="font-size:13px;color:#ccc;">Database motivi non rinnovo → campagne di riattivazione mirate</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     RIEPILOGO FINALE
+════════════════════════════════════════════ -->
+<section id="riepilogo">
+  <h2><span class="icon">📌</span> Riepilogo Decisioni Chiave</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Da Mantenere dal Sistema Attuale</h3>
+      <ul class="issue-list">
+        <li><span class="issue-icon">✅</span><div class="issue-text"><strong>Estrazione mensile dal gestionale</strong><span>Il processo di estrazione rimane — cambia solo la destinazione (Airtable invece di Excel)</span></div></li>
+        <li><span class="issue-icon">✅</span><div class="issue-text"><strong>Separazione Camuzzago / Meda</strong><span>Le viste rimangono separate. Ogni consulente lavora sulla propria sede.</span></div></li>
+        <li><span class="issue-icon">✅</span><div class="issue-text"><strong>Sheet "Motivi Non Rinnovi" di Lucy</strong><span>Diventa il campo strutturato "Motivo Non Rinnovo" — best practice estesa a tutti</span></div></li>
+        <li><span class="issue-icon">✅</span><div class="issue-text"><strong>Log cronologico contatti di Lucy</strong><span>Diventa la tabella Log Contatti — un record per tentativo, strutturato</span></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Da Eliminare / Standardizzare</h3>
+      <ul class="issue-list">
+        <li><span class="issue-icon">❌</span><div class="issue-text"><strong>Colonne libere per le note</strong><span>Sostituite da campi strutturati Stato + Log Contatti</span></div></li>
+        <li><span class="issue-icon">❌</span><div class="issue-text"><strong>Un file per mese per consulente</strong><span>Un unico database sempre aggiornato. Il mese è un filtro, non un file separato.</span></div></li>
+        <li><span class="issue-icon">❌</span><div class="issue-text"><strong>Schema colonne diverso per ogni file</strong><span>Un unico schema standardizzato. Tutti i consulenti usano gli stessi campi.</span></div></li>
+        <li><span class="issue-icon">❌</span><div class="issue-text"><strong>Nome unificato in Meda</strong><span>Separare Cognome e Nome per ordinamento, ricerca e comunicazioni personalizzate</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div>Enjoy Club — Analisi Scadenti &amp; Progetto Airtable · Elaborato maggio 2026</div>
+  <div style="display:flex;gap:16px;">
+    <span>📍 Camuzzago + Meda</span>
+    <span>📊 19 file analizzati</span>
+    <span>👥 4 consulenti</span>
+  </div>
+</footer>
+
+</body>
+</html>

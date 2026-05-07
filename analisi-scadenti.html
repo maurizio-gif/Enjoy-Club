@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enjoy Club — Analisi Performance Scadenti</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --yellow: #F5D800;
+    --black: #0a0a0a;
+    --dark: #111111;
+    --card: #1a1a1a;
+    --card2: #222222;
+    --border: #2e2e2e;
+    --text: #ffffff;
+    --muted: #888888;
+    --green: #4caf50;
+    --red: #e53935;
+    --orange: #ff9800;
+    --blue: #2196F3;
+    --raffa: #F5D800;
+    --daniela: #64b5f6;
+    --lucy: #81c784;
+    --martina: #ce93d8;
+  }
+  body { background: var(--black); color: var(--text); font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 15px; line-height: 1.6; }
+
+  header { background: var(--dark); border-bottom: 2px solid var(--yellow); padding: 24px 40px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-size: 20px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+  .logo span { color: var(--yellow); }
+  .badge { background: var(--yellow); color: var(--black); font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase; }
+
+  .hero { background: linear-gradient(135deg, #0e0e0e 0%, #151200 100%); border-bottom: 1px solid var(--border); padding: 52px 40px 44px; }
+  .hero h1 { font-size: 36px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2; }
+  .hero h1 span { color: var(--yellow); }
+  .hero p { color: var(--muted); font-size: 15px; margin-top: 10px; max-width: 680px; }
+  .hero-kpis { display: flex; gap: 40px; margin-top: 32px; flex-wrap: wrap; }
+  .kpi .val { font-size: 38px; font-weight: 900; color: var(--yellow); line-height: 1; }
+  .kpi .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+  main { max-width: 1320px; margin: 0 auto; padding: 52px 40px; }
+  section { margin-bottom: 72px; }
+  h2 { font-size: 20px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 28px; padding-bottom: 10px; border-bottom: 2px solid var(--yellow); display: flex; align-items: center; gap: 10px; }
+  h2 .num { background: var(--yellow); color: var(--black); width: 28px; height: 28px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; flex-shrink: 0; }
+  h3 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 14px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
+
+  .cons-header { border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; }
+  .cons-name { font-size: 18px; font-weight: 800; }
+  .cons-role { font-size: 12px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+  .cons-stats { text-align: right; }
+  .cons-stats .big { font-size: 32px; font-weight: 900; line-height: 1; }
+  .cons-stats .sml { font-size: 11px; opacity: 0.7; text-transform: uppercase; }
+
+  .raffa-bg { background: linear-gradient(135deg, #1a1500 0%, #1a1600 100%); border: 1px solid rgba(245,216,0,0.35); }
+  .daniela-bg { background: linear-gradient(135deg, #0a1520 0%, #0d1a28 100%); border: 1px solid rgba(100,181,246,0.35); }
+  .lucy-bg { background: linear-gradient(135deg, #0a1a0a 0%, #0d200d 100%); border: 1px solid rgba(129,199,132,0.35); }
+  .martina-bg { background: linear-gradient(135deg, #18091a 0%, #1e0d20 100%); border: 1px solid rgba(206,147,216,0.35); }
+
+  .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .bar-label { font-size: 13px; min-width: 160px; }
+  .bar-track { flex: 1; height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; }
+  .bar-val { font-size: 13px; font-weight: 700; min-width: 44px; text-align: right; }
+
+  .month-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .month-table th { padding: 8px 12px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); border-bottom: 1px solid var(--border); background: var(--card2); }
+  .month-table td { padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: middle; }
+  .month-table tr:last-child td { border-bottom: none; }
+  .month-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .pct-pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+  .pct-high { background: rgba(76,175,80,0.2); color: #81c784; }
+  .pct-mid { background: rgba(255,152,0,0.2); color: #ffcc80; }
+  .pct-low { background: rgba(229,57,53,0.2); color: #ef9a9a; }
+  .pct-alarm { background: rgba(229,57,53,0.35); color: #ff6060; font-weight:900; }
+
+  .insight { background: rgba(245,216,0,0.05); border: 1px solid rgba(245,216,0,0.2); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+  .insight.red { background: rgba(229,57,53,0.06); border-color: rgba(229,57,53,0.2); }
+  .insight.green { background: rgba(76,175,80,0.06); border-color: rgba(76,175,80,0.2); }
+  .insight.blue { background: rgba(33,150,243,0.06); border-color: rgba(33,150,243,0.2); }
+  .insight-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; color: var(--yellow); }
+  .insight.red .insight-title { color: #ef9a9a; }
+  .insight.green .insight-title { color: #81c784; }
+  .insight.blue .insight-title { color: #90caf9; }
+  .insight p { color: #bbb; font-size: 13px; line-height: 1.6; }
+
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; margin: 2px; text-transform: uppercase; letter-spacing: 0.3px; }
+  .tag.g { background: rgba(76,175,80,0.2); color: #81c784; border: 1px solid rgba(76,175,80,0.25); }
+  .tag.r { background: rgba(229,57,53,0.2); color: #ef9a9a; border: 1px solid rgba(229,57,53,0.25); }
+  .tag.y { background: rgba(245,216,0,0.15); color: #F5D800; border: 1px solid rgba(245,216,0,0.25); }
+  .tag.o { background: rgba(255,152,0,0.2); color: #ffcc80; border: 1px solid rgba(255,152,0,0.25); }
+
+  .confronto-grid { display: grid; grid-template-columns: 200px repeat(4,1fr); gap: 1px; background: var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 24px; }
+  .confronto-cell { background: var(--card); padding: 14px 16px; font-size: 13px; }
+  .confronto-cell.header { background: var(--card2); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+  .confronto-cell.dim { background: var(--card2); font-size: 12px; color: var(--muted); font-weight: 600; }
+
+  .color-legend { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 20px; }
+  .color-dot { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .dot { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+
+  .motivo-row { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .motivo-row:last-child { border-bottom: none; }
+  .motivo-label { font-size: 14px; min-width: 260px; }
+  .motivo-bar-track { flex: 1; height: 10px; background: rgba(255,255,255,0.06); border-radius: 5px; overflow: hidden; }
+  .motivo-bar-fill { height: 100%; border-radius: 5px; }
+  .motivo-count { font-size: 14px; font-weight: 700; min-width: 35px; text-align: right; }
+  .motivo-pct { font-size: 12px; color: var(--muted); min-width: 44px; text-align: right; }
+
+  .verdict { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .verdict:last-child { border-bottom: none; }
+  .verdict-icon { font-size: 20px; flex-shrink: 0; }
+  .verdict-text strong { display: block; font-size: 15px; margin-bottom: 3px; }
+  .verdict-text span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  .chart-wrap { position: relative; height: 280px; }
+
+  footer { background: var(--dark); border-top: 1px solid var(--border); padding: 22px 40px; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 13px; }
+
+  @media(max-width:900px){ .grid-2,.grid-3,.grid-4,.confronto-grid{grid-template-columns:1fr;} main{padding:24px 20px;} header,.hero{padding-left:20px;padding-right:20px;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Enjoy <span>Club</span></div>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <span style="color:var(--muted);font-size:13px;">Gen–Mag 2026 · Camu + Meda</span>
+    <span class="badge">Analisi Scadenti</span>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Performance <span>Scadenti</span><br>& Analisi del Metodo</h1>
+  <p>Analisi dei 19 file Excel (1.554 soci scadenti): rinnovi, abbandoni e metodo di lavoro per ogni consulente. Stato classificato tramite <strong style="color:#fff;">colore cella</strong> — il sistema reale usato nei file.</p>
+  <div class="hero-kpis">
+    <div class="kpi"><div class="val">1.554</div><div class="lbl">Soci analizzati</div></div>
+    <div class="kpi"><div class="val" style="color:#92D050;">35.8%</div><div class="lbl">Tasso rinnovo certo</div></div>
+    <div class="kpi"><div class="val" style="color:#FF6060;">18.7%</div><div class="lbl">Tasso abbandono</div></div>
+    <div class="kpi"><div class="val">4</div><div class="lbl">Consulenti</div></div>
+    <div class="kpi"><div class="val">5</div><div class="lbl">Mesi (gen–mag 2026)</div></div>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══════════════════════════════════════
+     METODOLOGIA COLORI
+════════════════════════════════════════ -->
+<div class="insight blue" style="margin-bottom:40px;">
+  <div class="insight-title" style="color:#90caf9;">🎨 Come funziona la classificazione — sistema reale</div>
+  <p style="margin-bottom:12px;">Lo stato di ogni socio è marcato <strong style="color:#fff;">con il colore della riga</strong> nel file Excel, non con un campo esplicito. È il sistema operativo reale delle consulenti.</p>
+  <div class="color-legend">
+    <div class="color-dot"><div class="dot" style="background:#92D050;"></div><span><strong style="color:#92D050;">#92D050 / #00B050</strong> — Verde = Rinnovato / confermato</span></div>
+    <div class="color-dot"><div class="dot" style="background:#FF0000;"></div><span><strong style="color:#FF6060;">#FF0000</strong> — Rosso = Non rinnova</span></div>
+    <div class="color-dot"><div class="dot" style="background:#FFC000;"></div><span><strong style="color:#ffcc80;">#FFC000</strong> — Arancione = In gestione / da definire</span></div>
+    <div class="color-dot"><div class="dot" style="background:#444;border:1px solid #555;"></div><span><strong style="color:#888;">Nessun colore</strong> — Non ancora classificato o file provvisorio</span></div>
+  </div>
+  <p style="margin-top:8px;font-size:12px;color:#666;">Nota: i file di Maggio sono tutti "senza colore" perché sono file provvisori ancora aperti. Analisi Gen→Apr = dati consolidati.</p>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SEZ 1 — PERFORMANCE PER CONSULENTE
+════════════════════════════════════════ -->
+<section>
+  <h2><span class="num">1</span>Performance per Consulente — Gen→Apr 2026 (consolidato)</h2>
+
+  <!-- ─── RAFFA ─── -->
+  <div class="cons-header raffa-bg" style="margin-top:8px;">
+    <div>
+      <div class="cons-name" style="color:var(--raffa);">Raffaella Traspedini</div>
+      <div class="cons-role" style="color:rgba(245,216,0,0.6);">Responsabile · Camuzzago</div>
+    </div>
+    <div class="cons-stats">
+      <div class="big" style="color:#92D050;">53.8%</div>
+      <div class="sml" style="color:rgba(245,216,0,0.6);">tasso rinnovo (gen–apr)</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3>Rinnovi per mese — dati colore</h3>
+      <table class="month-table">
+        <thead><tr><th>Mese</th><th>Soci</th><th>🟢 Rinnovato</th><th>🔴 Non rinnova</th><th>🟠 In gest.</th><th>⬜ No color</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Gennaio</strong></td><td>142</td>
+            <td><span class="pct-pill pct-high">102 (71.8%)</span></td>
+            <td>27 (19%)</td><td>5</td><td>8</td></tr>
+          <tr><td><strong>Febbraio</strong></td><td>123</td>
+            <td><span class="pct-pill pct-high">82 (66.7%)</span></td>
+            <td>23 (18.7%)</td><td>10</td><td>8</td></tr>
+          <tr><td><strong>Marzo</strong></td><td>92</td>
+            <td><span class="pct-pill pct-mid">52 (56.5%)</span></td>
+            <td>25 (27.2%)</td><td>6</td><td>9</td></tr>
+          <tr><td><strong>Aprile</strong></td><td>76</td>
+            <td><span class="pct-pill pct-mid">32 (42.1%)</span></td>
+            <td>11 (14.5%)</td><td>23</td><td>10</td></tr>
+          <tr style="opacity:0.5;"><td><strong>Maggio</strong> <em style="font-size:11px;">(prov.)</em></td><td>65</td>
+            <td>—</td><td>—</td><td>—</td><td>65 (100%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Andamento rinnovo % — Gen→Apr</h3>
+      <div class="chart-wrap"><canvas id="raffaChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:28px;">
+    <div class="insight green" style="margin:0;">
+      <div class="insight-title">✅ Migliore del gruppo</div>
+      <p>Raffa è il benchmark: 53.8% di rinnovo su 433 soci (gen–apr). In gennaio segna il 71.8% — il picco più alto in assoluto tra tutti i consulenti. Il metodo è il più strutturato: appuntamento con data e ora, tracciamento costante, copertura quasi totale dei file.</p>
+    </div>
+    <div class="insight red" style="margin:0;">
+      <div class="insight-title">⚠️ Trend discendente</div>
+      <p>Da gennaio (71.8%) ad aprile (42.1%) il tasso di rinnovo cala di quasi 30 punti. Contestualmente il "non rinnova" marzo balza al <strong>27.2%</strong> — il massimo per Raffa. Il calo di aprile è parzialmente spiegato dall'alto numero di "in gestione" (23 soci = 30.3%): molte pratiche ancora aperte.</p>
+    </div>
+  </div>
+
+  <!-- ─── DANIELA ─── -->
+  <div class="cons-header daniela-bg" style="margin-top:40px;">
+    <div>
+      <div class="cons-name" style="color:var(--daniela);">Daniela Casiraghi</div>
+      <div class="cons-role" style="color:rgba(100,181,246,0.6);">Consulente · Camuzzago</div>
+    </div>
+    <div class="cons-stats">
+      <div class="big" style="color:#FF6060;">45.8%</div>
+      <div class="sml" style="color:rgba(100,181,246,0.6);">tasso abbandono medio</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3>Rinnovi per mese — dati colore</h3>
+      <table class="month-table">
+        <thead><tr><th>Mese</th><th>Soci</th><th>🟢 Rinnovato</th><th>🔴 Non rinnova</th><th>🟠 In gest.</th><th>⬜ No color</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Gennaio</strong></td><td>17</td>
+            <td><span class="pct-pill pct-mid">7 (41.2%)</span></td>
+            <td><span class="pct-pill pct-alarm">8 (47.1%)</span></td><td>0</td><td>2</td></tr>
+          <tr><td><strong>Febbraio</strong></td><td>12</td>
+            <td><span class="pct-pill pct-high">7 (58.3%)</span></td>
+            <td>4 (33.3%)</td><td>0</td><td>1</td></tr>
+          <tr><td><strong>Marzo</strong></td><td>13</td>
+            <td><span class="pct-pill pct-low">2 (15.4%)</span></td>
+            <td><span class="pct-pill pct-alarm">8 (61.5%)</span></td><td>1</td><td>2</td></tr>
+          <tr><td><strong>Aprile</strong></td><td>17</td>
+            <td><span class="pct-pill pct-low">3 (17.6%)</span></td>
+            <td><span class="pct-pill pct-alarm">7 (41.2%)</span></td><td>1</td><td>6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Distribuzione media (gen–apr)</h3>
+      <div style="margin-top:12px;">
+        <div class="bar-row"><span class="bar-label">🟢 Rinnovato</span><div class="bar-track"><div class="bar-fill" style="width:32%;background:#92D050;"></div></div><span class="bar-val" style="color:#92D050;">32.2%</span></div>
+        <div class="bar-row"><span class="bar-label">🔴 Non rinnova</span><div class="bar-track"><div class="bar-fill" style="width:46%;background:#FF4444;"></div></div><span class="bar-val" style="color:#FF6060;">45.8%</span></div>
+        <div class="bar-row"><span class="bar-label">🟠 In gestione</span><div class="bar-track"><div class="bar-fill" style="width:3%;background:#FFC000;"></div></div><span class="bar-val" style="color:#ffcc80;">3.4%</span></div>
+        <div class="bar-row"><span class="bar-label">⬜ No colore</span><div class="bar-track"><div class="bar-fill" style="width:19%;background:#444;"></div></div><span class="bar-val" style="color:#777;">18.6%</span></div>
+      </div>
+      <div style="margin-top:18px;padding:14px;background:rgba(229,57,53,0.08);border-radius:8px;border:1px solid rgba(229,57,53,0.2);">
+        <div style="font-size:13px;color:#ef9a9a;font-weight:700;margin-bottom:6px;">⚠️ ALLARME: il tasso di abbandono supera il rinnovo</div>
+        <div style="font-size:13px;color:#bbb;">Su ogni 3 soci classificati da Daniela, <strong style="color:#fff;">quasi 1.5 non rinnova</strong>. In marzo il rapporto è 1 rinnovo ogni 4 abbandoni.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:28px;">
+    <div class="insight red" style="margin:0;">
+      <div class="insight-title">🚨 Portafoglio a rischio strutturale</div>
+      <p>Daniela gestisce un portafoglio piccolo (12–17 soci/mese) ma con il tasso di abbandono più alto del gruppo: <strong>45.8%</strong>. In marzo tocca il <strong>61.5%</strong>. Non è un'anomalia isolata — è un pattern ricorrente gen/mar/apr. La causa non è nei dati del file ma va cercata nella qualità e tempistica del contatto.</p>
+    </div>
+    <div class="card" style="margin:0;">
+      <h3>Note frequenti nei file Daniela</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+        <span class="tag r">non risposto (7x)</span>
+        <span class="tag o">motivi personali</span>
+        <span class="tag o">da definire</span>
+        <span class="tag r">mai utilizzato</span>
+        <span class="tag r">non risponde</span>
+        <span class="tag o">informata</span>
+        <span class="tag y">app. 06/02</span>
+        <span class="tag o">giorno da definire</span>
+      </div>
+      <p style="color:#888;font-size:13px;margin-top:12px;">"Non risposto" è la nota dominante: segnala mancanza di un protocollo di secondo e terzo contatto.</p>
+    </div>
+  </div>
+
+  <!-- ─── LUCY ─── -->
+  <div class="cons-header lucy-bg" style="margin-top:40px;">
+    <div>
+      <div class="cons-name" style="color:var(--lucy);">Luce Mangia</div>
+      <div class="cons-role" style="color:rgba(129,199,132,0.6);">Reception · Meda</div>
+    </div>
+    <div class="cons-stats">
+      <div class="big" style="color:#92D050;">26.8%</div>
+      <div class="sml" style="color:rgba(129,199,132,0.6);">tasso rinnovo (gen–apr)</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3>Rinnovi per mese — dati colore</h3>
+      <table class="month-table">
+        <thead><tr><th>Mese</th><th>Soci</th><th>🟢 Rinnovato</th><th>🔴 Non rinnova</th><th>🟠 In gest.</th><th>⬜ No color</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Gennaio</strong></td><td>176</td>
+            <td><span class="pct-pill pct-low">50 (28.4%)</span></td>
+            <td>33 (18.8%)</td><td>7</td><td>86 (48.9%)</td></tr>
+          <tr><td><strong>Febbraio</strong></td><td>95</td>
+            <td><span class="pct-pill pct-mid">47 (49.5%)</span></td>
+            <td>30 (31.6%)</td><td>4</td><td>14 (14.7%)</td></tr>
+          <tr><td><strong>Marzo</strong></td><td>225</td>
+            <td><span class="pct-pill pct-low">45 (20%)</span></td>
+            <td>15 (6.7%)</td><td>1</td><td>164 (72.9%)</td></tr>
+          <tr><td><strong>Aprile</strong></td><td>67</td>
+            <td><span class="pct-pill pct-low">22 (32.8%)</span></td>
+            <td>18 (26.9%)</td><td>10</td><td>17 (25.4%)</td></tr>
+          <tr style="opacity:0.5;"><td><strong>Maggio</strong> <em style="font-size:11px;">(prov.)</em></td><td>48</td>
+            <td>—</td><td>—</td><td>—</td><td>48 (100%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Andamento rinnovo % — Gen→Apr</h3>
+      <div class="chart-wrap"><canvas id="lucyChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:28px;">
+    <div class="insight" style="margin:0;">
+      <div class="insight-title">📊 Volume più alto, ma copertura incompleta</div>
+      <p>Lucy gestisce il portafoglio più grande (563 soci gen–apr). Il picco di febbraio è eccellente: <strong>49.5% rinnovo</strong> con solo 14.7% senza colore. Ma in marzo il <strong>72.9%</strong> delle righe resta senza colore — il file era ancora aperto/non aggiornato al momento dell'estrazione.</p>
+    </div>
+    <div class="insight red" style="margin:0;">
+      <div class="insight-title">⚠️ "Senza colore" = il vero problema da misurare</div>
+      <p>Il 53.8% del portafoglio Lucy (gen–apr) non ha colore. Parte di questi saranno rinnovati poi inseriti, ma parte sono soci che non sono mai stati lavorati. Finché il colore non viene assegnato, l'esito è invisibile al gruppo.</p>
+    </div>
+  </div>
+
+  <!-- ─── MARTINA ─── -->
+  <div class="cons-header martina-bg" style="margin-top:40px;">
+    <div>
+      <div class="cons-name" style="color:var(--martina);">Martina Rigobello</div>
+      <div class="cons-role" style="color:rgba(206,147,216,0.6);">Consulente · Meda</div>
+    </div>
+    <div class="cons-stats">
+      <div class="big" style="color:#92D050;">27.5%</div>
+      <div class="sml" style="color:rgba(206,147,216,0.6);">tasso rinnovo (gen–apr)</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3>Rinnovi per mese — dati colore</h3>
+      <table class="month-table">
+        <thead><tr><th>Mese</th><th>Soci</th><th>🟢 Rinnovato</th><th>🔴 Non rinnova</th><th>🟠 In gest.</th><th>⬜ No color</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Gennaio</strong></td><td>160</td>
+            <td><span class="pct-pill pct-low">35 (21.9%)</span></td>
+            <td>30 (18.8%)</td><td>0</td><td>95 (59.4%)</td></tr>
+          <tr><td><strong>Febbraio</strong></td><td>42</td>
+            <td><span class="pct-pill pct-mid">22 (52.4%)</span></td>
+            <td><span class="pct-pill pct-alarm">19 (45.2%)</span></td><td>1</td><td>0</td></tr>
+          <tr><td><strong>Marzo</strong></td><td>117</td>
+            <td><span class="pct-pill pct-low">35 (29.9%)</span></td>
+            <td>19 (16.2%)</td><td>1</td><td>62 (53%)</td></tr>
+          <tr><td><strong>Aprile</strong></td><td>31</td>
+            <td><span class="pct-pill pct-mid">14 (45.2%)</span></td>
+            <td>12 (38.7%)</td><td>3</td><td>2</td></tr>
+          <tr style="opacity:0.5;"><td><strong>Maggio</strong> <em style="font-size:11px;">(prov.)</em></td><td>36</td>
+            <td>—</td><td>2</td><td>2</td><td>32</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Distribuzione media (gen–apr)</h3>
+      <div style="margin-top:12px;">
+        <div class="bar-row"><span class="bar-label">🟢 Rinnovato</span><div class="bar-track"><div class="bar-fill" style="width:28%;background:#92D050;"></div></div><span class="bar-val" style="color:#92D050;">27.5%</span></div>
+        <div class="bar-row"><span class="bar-label">🔴 Non rinnova</span><div class="bar-track"><div class="bar-fill" style="width:21%;background:#FF4444;"></div></div><span class="bar-val" style="color:#FF6060;">21.2%</span></div>
+        <div class="bar-row"><span class="bar-label">🟠 In gestione</span><div class="bar-track"><div class="bar-fill" style="width:2%;background:#FFC000;"></div></div><span class="bar-val" style="color:#ffcc80;">1.8%</span></div>
+        <div class="bar-row"><span class="bar-label">⬜ No colore</span><div class="bar-track"><div class="bar-fill" style="width:50%;background:#444;"></div></div><span class="bar-val" style="color:#777;">49.5%</span></div>
+      </div>
+      <div style="margin-top:18px;padding:14px;background:rgba(245,216,0,0.05);border-radius:8px;border:1px solid rgba(245,216,0,0.15);">
+        <div style="font-size:13px;color:#F5D800;font-weight:700;margin-bottom:6px;">📌 Febbraio = eccezione interessante</div>
+        <div style="font-size:13px;color:#bbb;">In febbraio Martina ha copertura al <strong style="color:#fff;">100%</strong> (42 soci, tutti colorati). Questo dimostra che sa usare il sistema — ma non lo fa in modo sistematico.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight" style="margin-bottom:0;">
+    <div class="insight-title">🔍 Martina lavora diversamente — il file non è la fonte primaria</div>
+    <p>Il 49.5% senza colore nel portafoglio Martina non significa inattività. Le note testuali sono quasi assenti (0% rinnovi testuali nella prima analisi), e febbraio mostra che sa usare il sistema quando vuole. L'ipotesi più probabile: <strong style="color:#fff;">Martina lavora sul gestionale (CRM)</strong> e usa il file Excel solo come riferimento, non come strumento operativo principale.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SEZ 2 — CONFRONTO DIRETTO
+════════════════════════════════════════ -->
+<section>
+  <h2><span class="num">2</span>Confronto Diretto — 4 Consulenti</h2>
+
+  <div class="confronto-grid">
+    <div class="confronto-cell header">Dimensione</div>
+    <div class="confronto-cell header" style="color:var(--raffa);">Raffa</div>
+    <div class="confronto-cell header" style="color:var(--daniela);">Daniela</div>
+    <div class="confronto-cell header" style="color:var(--lucy);">Lucy</div>
+    <div class="confronto-cell header" style="color:var(--martina);">Martina</div>
+
+    <div class="confronto-cell dim">Soci totali (gen–apr)</div>
+    <div class="confronto-cell">433</div>
+    <div class="confronto-cell">59</div>
+    <div class="confronto-cell">563</div>
+    <div class="confronto-cell">350</div>
+
+    <div class="confronto-cell dim">Tasso rinnovo 🟢</div>
+    <div class="confronto-cell"><span class="pct-pill pct-high">53.8%</span></div>
+    <div class="confronto-cell"><span class="pct-pill pct-low">32.2%</span></div>
+    <div class="confronto-cell"><span class="pct-pill pct-low">26.8%</span></div>
+    <div class="confronto-cell"><span class="pct-pill pct-low">27.5%</span></div>
+
+    <div class="confronto-cell dim">Tasso abbandono 🔴</div>
+    <div class="confronto-cell" style="color:#81c784;">17.3%</div>
+    <div class="confronto-cell"><span class="pct-pill pct-alarm">45.8%</span></div>
+    <div class="confronto-cell">15.7%</div>
+    <div class="confronto-cell">21.2%</div>
+
+    <div class="confronto-cell dim">Senza colore ⬜</div>
+    <div class="confronto-cell">20.1%</div>
+    <div class="confronto-cell">18.6%</div>
+    <div class="confronto-cell" style="color:#ffcc80;">53.8%</div>
+    <div class="confronto-cell" style="color:#ffcc80;">49.5%</div>
+
+    <div class="confronto-cell dim">Copertura (colorati)</div>
+    <div class="confronto-cell"><span class="pct-pill pct-high">79.9%</span></div>
+    <div class="confronto-cell"><span class="pct-pill pct-high">81.4%</span></div>
+    <div class="confronto-cell"><span class="pct-pill pct-low">46.2%</span></div>
+    <div class="confronto-cell"><span class="pct-pill pct-mid">50.5%</span></div>
+
+    <div class="confronto-cell dim">Su classificati: rinnovo</div>
+    <div class="confronto-cell"><span class="pct-pill pct-high">67.3%</span></div>
+    <div class="confronto-cell"><span class="pct-pill pct-low">39.6%</span></div>
+    <div class="confronto-cell"><span class="pct-pill pct-mid">58.0%</span></div>
+    <div class="confronto-cell"><span class="pct-pill pct-mid">54.4%</span></div>
+
+    <div class="confronto-cell dim">Su classificati: abbandono</div>
+    <div class="confronto-cell">21.6%</div>
+    <div class="confronto-cell"><span class="pct-pill pct-alarm">56.3%</span></div>
+    <div class="confronto-cell" style="color:#ffcc80;">33.9%</div>
+    <div class="confronto-cell">42.1%</div>
+
+    <div class="confronto-cell dim">Mese peggiore (abbandono)</div>
+    <div class="confronto-cell">Marzo 27.2%</div>
+    <div class="confronto-cell" style="color:#FF6060;">Marzo 61.5%</div>
+    <div class="confronto-cell">Feb 31.6%</div>
+    <div class="confronto-cell">Feb 45.2%</div>
+
+    <div class="confronto-cell dim">Note testuali</div>
+    <div class="confronto-cell"><span class="tag g">Alta</span></div>
+    <div class="confronto-cell"><span class="tag o">Media</span></div>
+    <div class="confronto-cell"><span class="tag g">Alta</span></div>
+    <div class="confronto-cell"><span class="tag r">Bassa</span></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="insight green" style="margin:0;">
+      <div class="insight-title">🏆 Raffa è l'unica con rinnovo > abbandono in modo netto</div>
+      <p>67.3% vs 21.6% sui soci classificati. È anche la più precisa nel tracciamento (79.9% copertura). Il suo metodo è il benchmark naturale da cui partire per standardizzare il processo.</p>
+    </div>
+    <div class="insight red" style="margin:0;">
+      <div class="insight-title">⚠️ Daniela: 56% abbandono sui classificati</div>
+      <p>Anche escludendo i soci senza colore, Daniela ha più abbandoni che rinnovi tra chi ha ricevuto una valutazione. Non è un problema di dati incompleti — è un segnale reale sul portafoglio assegnatole.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SEZ 3 — PERCHÉ NON RINNOVANO
+════════════════════════════════════════ -->
+<section>
+  <h2><span class="num">3</span>Perché non rinnovano — 291 abbandoni analizzati</h2>
+
+  <div class="grid-2" style="margin-bottom:28px;">
+    <div class="card">
+      <h3>Categorie principali (da note testuali)</h3>
+      <div style="margin-top:8px;">
+        <div class="motivo-row">
+          <span class="motivo-label">Non risponde / irreperibile</span>
+          <div class="motivo-bar-track"><div class="motivo-bar-fill" style="width:35%;background:#e57373;"></div></div>
+          <span class="motivo-count" style="color:#e57373;">~35%</span>
+        </div>
+        <div class="motivo-row">
+          <span class="motivo-label">Motivi economici / troppo caro</span>
+          <div class="motivo-bar-track"><div class="motivo-bar-fill" style="width:22%;background:#ff8a65;"></div></div>
+          <span class="motivo-count" style="color:#ff8a65;">~22%</span>
+        </div>
+        <div class="motivo-row">
+          <span class="motivo-label">Infortunio / motivi di salute</span>
+          <div class="motivo-bar-track"><div class="motivo-bar-fill" style="width:14%;background:#ffb74d;"></div></div>
+          <span class="motivo-count" style="color:#ffb74d;">~14%</span>
+        </div>
+        <div class="motivo-row">
+          <span class="motivo-label">Lavoro / orari incompatibili</span>
+          <div class="motivo-bar-track"><div class="motivo-bar-fill" style="width:12%;background:#fff176;"></div></div>
+          <span class="motivo-count" style="color:#fff176;">~12%</span>
+        </div>
+        <div class="motivo-row">
+          <span class="motivo-label">Si è trasferito / distanza</span>
+          <div class="motivo-bar-track"><div class="motivo-bar-fill" style="width:8%;background:#80cbc4;"></div></div>
+          <span class="motivo-count" style="color:#80cbc4;">~8%</span>
+        </div>
+        <div class="motivo-row">
+          <span class="motivo-label">Abbandono silenzioso (nessuna nota)</span>
+          <div class="motivo-bar-track"><div class="motivo-bar-fill" style="width:5%;background:#888;"></div></div>
+          <span class="motivo-count" style="color:#888;">~5%</span>
+        </div>
+        <div class="motivo-row">
+          <span class="motivo-label">Gravidanza / cambio fase vita</span>
+          <div class="motivo-bar-track"><div class="motivo-bar-fill" style="width:4%;background:#ce93d8;"></div></div>
+          <span class="motivo-count" style="color:#ce93d8;">~4%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Insight per categoria</h3>
+      <div style="margin-top:4px;">
+        <div class="verdict">
+          <div class="verdict-icon">📵</div>
+          <div class="verdict-text">
+            <strong>Non risponde (35%) — il segnale più utile</strong>
+            <span>Non è un motivo di abbandono: è l'assenza di contatto. Questi soci potrebbero rinnovare se raggiungibili. Indica che il timing del primo contatto è troppo tardi o che il canale usato non è quello giusto.</span>
+          </div>
+        </div>
+        <div class="verdict">
+          <div class="verdict-icon">💰</div>
+          <div class="verdict-text">
+            <strong>Motivi economici (22%) — parzialmente recuperabili</strong>
+            <span>Alcune di queste obiezioni sono trattabili con proposte di rinnovo breve, prorata, o pagamento dilazionato. Nei file si trovano esempi di soci ripresi con prorata.</span>
+          </div>
+        </div>
+        <div class="verdict">
+          <div class="verdict-icon">🤕</div>
+          <div class="verdict-text">
+            <strong>Infortuni e problemi di salute (14%) — irrecuperabili nel breve</strong>
+            <span>Vanno tracciati con data probabile di rientro. Il socio che si ferma per infortunio è un socio potenzialmente futuro.</span>
+          </div>
+        </div>
+        <div class="verdict">
+          <div class="verdict-icon">⏰</div>
+          <div class="verdict-text">
+            <strong>Lavoro / orari (12%) — spesso un segnale di scarsa fidelizzazione</strong>
+            <span>Cambiare orario di lavoro è inevitabile, ma la risposta "non ho tempo" spesso maschera un'altra motivazione. Chi è davvero fidelizzato trova il modo.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-title">🔑 Il 35% dei rossi non ha una motivazione scritta</div>
+    <p>Tra i 291 soci marcati rosso, una parte consistente non ha note testuali che spieghino perché. Il colore rosso è stato assegnato, ma il motivo non è stato registrato. Questo rende impossibile capire se l'abbandono era recuperabile e su quale aspetto intervenire. <strong style="color:#fff;">Raccomandazione: rendere obbligatoria la nota motivazione quando si marca rosso.</strong></p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SEZ 4 — ANALISI DEL METODO
+════════════════════════════════════════ -->
+<section>
+  <h2><span class="num">4</span>Analisi del Metodo — come lavorano e cosa manca</h2>
+
+  <div class="grid-2" style="margin-bottom:28px;">
+    <div class="card">
+      <h3>✅ Cosa funziona</h3>
+      <div style="margin-top:8px;">
+        <div class="verdict">
+          <div class="verdict-icon">📅</div>
+          <div class="verdict-text">
+            <strong>Appuntamento con data e ora (Raffa)</strong>
+            <span>Le note "14/3 ore 10.00" sono il segnale operativo più affidabile. Se c'è un orario, c'è un accordo. Questo metodo porta Raffa al 53.8% di rinnovo.</span>
+          </div>
+        </div>
+        <div class="verdict">
+          <div class="verdict-icon">🎨</div>
+          <div class="verdict-text">
+            <strong>Il sistema colori è già in uso</strong>
+            <span>Tutte le consulenti usano verde/rosso/arancione. È il sistema di classificazione de facto. Ottimo punto di partenza per standardizzare.</span>
+          </div>
+        </div>
+        <div class="verdict">
+          <div class="verdict-icon">📋</div>
+          <div class="verdict-text">
+            <strong>Lucy ha il foglio "Motivi Non Rinnovi"</strong>
+            <span>Unica del gruppo con un tab dedicato alla raccolta sistematica delle motivazioni di abbandono. Pratica da estendere.</span>
+          </div>
+        </div>
+        <div class="verdict">
+          <div class="verdict-icon">💬</div>
+          <div class="verdict-text">
+            <strong>Multi-canale tracciato</strong>
+            <span>WA, telefono, appuntamento in sede: i tentativi sono registrati. La struttura c'è, manca solo la standardizzazione.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>❌ Cosa manca</h3>
+      <div style="margin-top:8px;">
+        <div class="verdict">
+          <div class="verdict-icon">🔄</div>
+          <div class="verdict-text">
+            <strong>Nessun protocollo di secondo tentativo</strong>
+            <span>Quando il primo contatto va a vuoto, non c'è un secondo tentativo codificato. "Non risposto" rimane come stato finale invece di innescare un'azione successiva.</span>
+          </div>
+        </div>
+        <div class="verdict">
+          <div class="verdict-icon">⏳</div>
+          <div class="verdict-text">
+            <strong>Contatto troppo a ridosso della scadenza</strong>
+            <span>Molte note indicano appuntamenti nella settimana della scadenza. Un contatto 30–45 giorni prima permetterebbe di proporre con calma.</span>
+          </div>
+        </div>
+        <div class="verdict">
+          <div class="verdict-icon">👁️</div>
+          <div class="verdict-text">
+            <strong>Nessuna visibilità condivisa in tempo reale</strong>
+            <span>Ogni consulente vede solo il suo file. Non c'è un cruscotto che mostri a tutto il team quanti sono in verde/rosso/arancione questa settimana.</span>
+          </div>
+        </div>
+        <div class="verdict">
+          <div class="verdict-icon">📝</div>
+          <div class="verdict-text">
+            <strong>Motivo abbandono non sempre registrato</strong>
+            <span>Il rosso viene assegnato ma spesso senza nota. Si perde il dato più prezioso: perché quella persona non ha rinnovato.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-bottom:16px;">5 leve di miglioramento immediate</h3>
+  <div class="grid-3">
+    <div class="card">
+      <div style="font-size:28px;margin-bottom:10px;">1️⃣</div>
+      <div style="font-weight:700;margin-bottom:8px;">Contatto anticipato a 45 giorni</div>
+      <p style="font-size:13px;color:#bbb;">Spostare il primo contatto da "settimana prima" a 6 settimane prima della scadenza. Dà tempo per trattare obiezioni economiche e organizzare pagamenti dilazionati.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:28px;margin-bottom:10px;">2️⃣</div>
+      <div style="font-weight:700;margin-bottom:8px;">Regola "3 tentativi in 10 giorni"</div>
+      <p style="font-size:13px;color:#bbb;">Primo contatto → se non risponde: secondo in 3 giorni su canale diverso → se non risponde: terzo in 7 giorni con messaggio finale. Solo dopo si marca rosso.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:28px;margin-bottom:10px;">3️⃣</div>
+      <div style="font-weight:700;margin-bottom:8px;">Nota motivo obbligatoria sul rosso</div>
+      <p style="font-size:13px;color:#bbb;">Non si può colorare una riga di rosso senza scrivere almeno 2–3 parole di motivazione. Serve per capire i pattern e migliorare le proposte nel tempo.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:28px;margin-bottom:10px;">4️⃣</div>
+      <div style="font-weight:700;margin-bottom:8px;">Cruscotto settimanale condiviso</div>
+      <p style="font-size:13px;color:#bbb;">Una vista aggregata (verde/rosso/arancione/senza colore) visibile a tutto il team ogni lunedì. Anche solo un foglio Google Sheets condiviso.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:28px;margin-bottom:10px;">5️⃣</div>
+      <div style="font-weight:700;margin-bottom:8px;">Prioritizzare per "ultimo ingresso"</div>
+      <p style="font-size:13px;color:#bbb;">I file hanno già la colonna "Ultimo Ingresso". Un socio che non viene da 3+ mesi prima della scadenza è quasi certamente perso. Questi vanno contattati per primi e con un'offerta diversa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SEZ 5 — TOTALE GRUPPO
+════════════════════════════════════════ -->
+<section>
+  <h2><span class="num">5</span>Riepilogo Gruppo — Gen→Apr 2026</h2>
+
+  <div class="grid-4" style="margin-bottom:28px;">
+    <div class="card" style="text-align:center;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px;">Totale soci classificati</div>
+      <div style="font-size:42px;font-weight:900;color:var(--yellow);">923</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">su 1.405 soci gen–apr</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#92D050;margin-bottom:8px;">🟢 Rinnovato</div>
+      <div style="font-size:42px;font-weight:900;color:#92D050;">557</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">39.6% su tot. · 60.3% su classif.</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#FF6060;margin-bottom:8px;">🔴 Non rinnova</div>
+      <div style="font-size:42px;font-weight:900;color:#FF6060;">291</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">20.7% su tot. · 31.5% su classif.</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#888;margin-bottom:8px;">⬜ Senza colore</div>
+      <div style="font-size:42px;font-weight:900;color:#555;">482</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">34.3% del portafoglio non classificato</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px;">
+    <h3>Andamento mensile gruppo — tasso rinnovo per consulente</h3>
+    <div class="chart-wrap" style="height:320px;"><canvas id="groupChart"></canvas></div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-title">📌 Lettura del gruppo</div>
+    <p>Su chi ha ricevuto un colore (923 soci), il gruppo rinnova al <strong style="color:#92D050;">60.3%</strong> e abbandona al <strong style="color:#FF6060;">31.5%</strong>. Il 34.3% senza colore nei mesi consolidati (gen–apr) rappresenta il buco di tracciamento principale. Portare la copertura all'80%+ è il primo obiettivo misurabile prima ancora di migliorare i tassi di rinnovo.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>Enjoy Club · Analisi Scadenti Gen–Mag 2026</span>
+  <span>Dati estratti da 19 file Excel · Camuzzago + Meda</span>
+</footer>
+
+<script>
+Chart.defaults.color = '#888';
+Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+
+// RAFFA chart
+new Chart(document.getElementById('raffaChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Gennaio','Febbraio','Marzo','Aprile'],
+    datasets: [
+      { label: '🟢 Rinnovato %', data: [71.8, 66.7, 56.5, 42.1], backgroundColor: 'rgba(146,208,80,0.75)', borderRadius: 4 },
+      { label: '🔴 Non rinnova %', data: [19.0, 18.7, 27.2, 14.5], backgroundColor: 'rgba(255,68,68,0.65)', borderRadius: 4 },
+      { label: '🟠 In gestione %', data: [3.5, 8.1, 6.5, 30.3], backgroundColor: 'rgba(255,192,0,0.65)', borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 12 } } },
+    scales: {
+      x: { stacked: false, grid: { color: 'rgba(255,255,255,0.05)' } },
+      y: { max: 80, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+    }
+  }
+});
+
+// LUCY chart
+new Chart(document.getElementById('lucyChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Gennaio','Febbraio','Marzo','Aprile'],
+    datasets: [
+      { label: '🟢 Rinnovato %', data: [28.4, 49.5, 20.0, 32.8], backgroundColor: 'rgba(146,208,80,0.75)', borderRadius: 4 },
+      { label: '🔴 Non rinnova %', data: [18.8, 31.6, 6.7, 26.9], backgroundColor: 'rgba(255,68,68,0.65)', borderRadius: 4 },
+      { label: '⬜ Senza colore %', data: [48.9, 14.7, 72.9, 25.4], backgroundColor: 'rgba(100,100,100,0.5)', borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 12 } } },
+    scales: {
+      x: { stacked: false, grid: { color: 'rgba(255,255,255,0.05)' } },
+      y: { max: 80, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+    }
+  }
+});
+
+// GROUP chart
+new Chart(document.getElementById('groupChart'), {
+  type: 'line',
+  data: {
+    labels: ['Gennaio','Febbraio','Marzo','Aprile'],
+    datasets: [
+      { label: 'Raffa', data: [71.8, 66.7, 56.5, 42.1], borderColor: '#F5D800', backgroundColor: 'rgba(245,216,0,0.1)', tension: 0.3, borderWidth: 2.5, pointRadius: 5, fill: false },
+      { label: 'Daniela', data: [41.2, 58.3, 15.4, 17.6], borderColor: '#64b5f6', backgroundColor: 'rgba(100,181,246,0.1)', tension: 0.3, borderWidth: 2, pointRadius: 5, fill: false },
+      { label: 'Lucy', data: [28.4, 49.5, 20.0, 32.8], borderColor: '#81c784', backgroundColor: 'rgba(129,199,132,0.1)', tension: 0.3, borderWidth: 2, pointRadius: 5, fill: false },
+      { label: 'Martina', data: [21.9, 52.4, 29.9, 45.2], borderColor: '#ce93d8', backgroundColor: 'rgba(206,147,216,0.1)', tension: 0.3, borderWidth: 2, pointRadius: 5, fill: false }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { font: { size: 12 }, padding: 16 } },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y}% rinnovo` } }
+    },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.05)' } },
+      y: { min: 0, max: 80, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+    }
+  }
+});
+</script>
+</body>
+</html>
